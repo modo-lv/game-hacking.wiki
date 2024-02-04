@@ -24,6 +24,15 @@ Endianness: little-endian.
 * `0x00C0`: Red Fang
 * `0x00D0`: X-Potion
 * `0x00DE`: Siren
+* `0x00DF`: Golden Apple
 * `0x00E0`: Silver Apple
+* `0x00E2`: Tent
+* `0x00E3`: Cottage
+* `0x00E7`: Goblin (summon)
+* `0x00E8`: Bomb (summon)
+* `0x00E9`: Cockatrice (summon)
+* `0x00EA`: Mindflayer (summon)
+* `0x00F0`: Sand Pearl
+* `0x00F9`: Pink Tail
 * `0x00FF`: Seraphim's Mace
 * `0x0100`: Thor's Hammer
