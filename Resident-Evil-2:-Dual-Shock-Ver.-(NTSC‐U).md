@@ -1,14 +1,22 @@
 # GameShark codes
 
 ## Save anywhere (Disc 1)
-Press `[R1]+[Triangle]` to save game in any room. Will use a ribbon if available, but works without as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
+Press `[L1]+[Triangle]` to save game in any room. Will use a ribbon if available, but works without as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 ```
-D00CE2FC 0018 // If [R1]+[Triangle]
+D00CE2FC 0014 // If [L1]+[Triangle]
 E00DF348 0000 // And nothing loading
 200CFB76 0004 // Set the save menu bit (add 4). Relies on the bit being 0.
-D00CE2FC 0018 // If [R1]+[Triangle]
+D00CE2FC 0014 // If [L1]+[Triangle]
 E00DF348 0000 // And nothing loading
 300DF348 0002 // Load save menu
+```
+
+## Open chest anywhere (Disc 1)
+Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
+
+```
+D00CE2FC 0021 ; If [R1]+[Circle]
+300D5C00 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
 
 # Addresses
