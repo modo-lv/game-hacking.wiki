@@ -1,12 +1,12 @@
 # Cheats
 
 ## Save anywhere (Disc 1)
-Press [R1]+[Circle] to save game in any room. The save file will have generic location ("LeonA / 00 / Scenario 1st"), and intro cutscenes will play on load.
+Press [R1]+[Triangle] to save game in any room. The save file will have generic location ("LeonA / 00 / Scenario 1st"), and intro cutscenes will play on load.
 ```
-D00CE2FC 0028 ; If [R1]+[Circle]
+D00CE2FC 0018 ; If [R1]+[Triangle]
 E00DF348 0000 ; And nothing loading
 200CFB76 0004 ; Set the save menu to load
-D00CE2FC 0028 ; If [R1]+[Circle]
+D00CE2FC 0018 ; If [R1]+[Triangle]
 E00DF348 0000 ; And nothing loading
 300DF348 0002 ; Load save menu
 ```
