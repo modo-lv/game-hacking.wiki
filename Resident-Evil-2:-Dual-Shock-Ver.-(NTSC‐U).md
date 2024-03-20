@@ -15,7 +15,7 @@ E00DF348 0000 // And nothing loading
 Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
 
 ```
-D00CE2FC 0021 ; If [R1]+[Circle]
+D00CE2FC 0024 ; If [L1]+[Circle]
 300D5C00 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
 
