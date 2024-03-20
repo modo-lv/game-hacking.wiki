@@ -2,7 +2,7 @@
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3bC` | Int32 | 4th survivor playtime counter (millisecons) |
 | `0x0CE2FC` | | Int32 | Joker command.
-| `0x0D4A64` | | Int8 | Lighter
+| `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D5C00` | `0xD5BB8` | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
 | `0x0CFB76` | `--` | Binary8 | Misc. flags (Leon)<br />`Bit 1`: Playing Original game. <br /> `Bit 2`: Sets the save menu as the next menu to load with *Loading trigger*.<br />`Bit 3`: Playing Arrange game. <br /> `Bit 5`: In credits. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
