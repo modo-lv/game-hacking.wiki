@@ -5,7 +5,7 @@ Press `[R1]+[Triangle]` to save game in any room. Will use a ribbon if available
 ```
 D00CE2FC 0018 // If [R1]+[Triangle]
 E00DF348 0000 // And nothing loading
-200CFB76 0004 // Set the save menu to load
+200CFB76 0004 // Set the save menu bit (add 4). Relies on the bit being 0.
 D00CE2FC 0018 // If [R1]+[Triangle]
 E00DF348 0000 // And nothing loading
 300DF348 0002 // Load save menu
