@@ -1,7 +1,7 @@
 # GameShark codes
 
 ## Save anywhere (Disc 1)
-Press [R1]+[Triangle] to save game in any room. Will use a ribbon if available, but works without as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
+Press `[R1]+[Triangle]` to save game in any room. Will use a ribbon if available, but works without as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 ```
 D00CE2FC 0018 // If [R1]+[Triangle]
 E00DF348 0000 // And nothing loading
