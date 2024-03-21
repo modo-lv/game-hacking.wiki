@@ -20,10 +20,10 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 ```
 
 ## Change item in the chest
-Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot.
+Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Square]` to empty the slot.
 * IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
 * Item image does not update during change, but gets fixed when moving it to inventory or scrolling/reopening the chest.
-* Item selection will not go past item 99 ("Platform key"), as any items after that are not meant to go into inventory and cause glitches (documents etc.).
+* Item selection loops from 99 ("Platform key") back to 0 ("no item"), as any items after 99 are not made for player inventory and cause glitches (documents etc.).
 
 ```
 D00CE2FC 0100 // If [Select]
@@ -35,7 +35,7 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
 E00D4A70 00FF // If item in chest slot 3 is 0xFF (gone below 0)
-300D4A70 0000 // Set back to 0x0
+300D4A70 0063 // Loop over to 0x63
 D00CE2FC 0800 // If [Start]
 E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
@@ -45,11 +45,11 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
 E00D4A70 0064 // If item in chest slot 3 is 0x64 (gone past 0x63)
-300D4A70 0063 // Remain at 0x63
+300D4A70 0000 // Loop over to 0x00
 D00CE2FC 0000 // If nothing pressed
-E00D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
-300D5C14 0000 // Select slot 0
-D00CE2FC 0900 // If [Select]+[Start]
+E00D5C14 0040 // And chest selection index 40
+300D5C14 0000 // Set chest selection index to 0 (slot 3)
+D00CE2FC 0080 // If [Square]
 E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A70 0000 // Set item in chest slot 3 to 0
