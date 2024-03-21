@@ -20,7 +20,7 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 ```
 
 ## Change item in the chest
-Open chest, select the item in the default slot. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot. Item image does not update during change, only when moving to inventory or reopening the box.
+Open chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot. Item image does not update during change, only when moving to inventory or reopening the box.
 
 ```
 D00CE2FC 0100 // If [Select]
