@@ -57,7 +57,7 @@ E00D5C14 0000 // And chest selection index 0 (slot 3)
 
 ## Change item amount in the chest
 Open an item chest, make sure the default item slot is selected and move the cursor to it. Press `[Left]` to decrease item amount, or `[Right]` to increase. Press `[Square]` to set the amount to 0.
-* IMPORTANT! Even items without visible numbers can have amounts, particularly keys. Just like a gun has ammo, a key has a "number of uses", and the game will ask to discard the key when this amount goes from 1 to 0.
+* IMPORTANT! Even items without visible numbers can have amounts, particularly keys. Just like a gun has ammo, a key has a "number of uses" that decreases with every unlocked door, and the game will ask to discard the key when this amount goes from 1 to 0.
 * Items with actual ammo (guns, ammo boxes), become infinite use if their amount is set to 255. It will reset back to normal maximum if the gun/ammo box is combined with another.
 ```
 D00CE2FC 8000 // If [Left]
