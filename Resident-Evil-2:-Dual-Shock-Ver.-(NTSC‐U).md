@@ -30,5 +30,6 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
 | `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
+| `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
 | `0x0DF348` |  | Int8 | Loading trigger. <br />`0x00`: No loading (normal gameplay)<br />`0x01`: Load a room (door transition). Will freeze if the room ID is not set (address unknown). <br /> `0x02`: Load a menu. Will fade to black and back again if the menu to load is not set (see *Misc. flags*). |
