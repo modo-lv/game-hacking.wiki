@@ -19,6 +19,40 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 300D5C00 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
 
+## Change item in the chest
+Open chest, select the item in the default slot. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot. Item image does not update during change, only when moving to inventory or reopening the box.
+
+```
+D00CE2FC 0100 // If [Select]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+210D4A70 0001 // Decrement item code in chest slot 3
+D00CE2FC 0100 // If [Select]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
+E00D4A70 00FF // If item in chest slot 3 is 0xFF (gone below 0)
+300D4A70 0000 // Set back to 0x0
+D00CE2FC 0800 // If [Start]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+200D4A70 0001 // Increment item code in chest slot 3
+D00CE2FC 0800 // If [Start]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
+E00D4A70 0064 // If item in chest slot 1 is 0x64 (gone past 0x63)
+300D4A70 0063 // Set back to 0x63
+D00CE2FC 0000 // If nothing pressed
+E00D5C14 0040 // And chest slot 41 selected
+300D5C14 0000 // Select slot 0
+D00CE2FC 0900 // If [Select]+[Start]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And selected chest slot 3
+300D4A70 0000 // Set item in chest slot 3 to 0
+```
+
+
 # Addresses
 
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
