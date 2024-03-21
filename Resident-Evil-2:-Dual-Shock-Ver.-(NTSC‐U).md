@@ -45,9 +45,9 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
 E00D4A70 0064 // If item in chest slot 1 is 0x64 (gone past 0x63)
-300D4A70 0063 // Set back to 0x63
+300D4A70 0063 // Remain at 0x63
 D00CE2FC 0000 // If nothing pressed
-E00D5C14 0040 // And chest slot 41 selected
+E00D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
 300D5C14 0000 // Select slot 0
 D00CE2FC 0900 // If [Select]+[Start]
 E00DF348 0002 // And inventory open
