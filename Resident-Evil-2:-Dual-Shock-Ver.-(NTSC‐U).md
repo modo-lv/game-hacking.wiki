@@ -55,6 +55,39 @@ E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A70 0000 // Set item in chest slot 3 to 0
 ```
 
+## Change item amount in the chest
+Open an item chest, make sure the default item slot is selected and move the cursor to it. Press `[Left]` to decrease item amount, or `[Right]` to increase. Press `[Square]` to set the amount to 0.
+* IMPORTANT! Even items without visible numbers can have amounts, particularly keys. Just like a gun has ammo, a key has a "number of uses", and the game will ask to discard the key when this amount goes from 1 to 0.
+* Items with actual ammo (guns, ammo boxes), become infinite use if their amount is set to 255. It will reset back to normal maximum if the gun/ammo box is combined with another.
+```
+D00CE2FC 8000 // If [Left]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+E00D5BF2 0001 // And cursor is in the chest inventory
+210D4A71 0001 // Decrement item amount in chest slot 3
+D00CE2FC 8000 // If [Left]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+E00D5BF2 0001 // And cursor is in the chest inventory
+300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
+D00CE2FC 2000 // If [Right]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+E00D5BF2 0001 // And cursor is in the chest inventory
+200D4A71 0001 // Increment item code in chest slot 3
+D00CE2FC 2000 // If [Right]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+E00D5BF2 0001 // And cursor is in the chest inventory
+300D5C14 0040 // Set selection index to 40 (appears same as index 0, does not move cursor)
+D00CE2FC 0000 // If [nothing] pressed
+E00D5C14 0040 // And chest selection index 40
+300D5C14 0000 // Set chest selection index to 0 (slot 3)
+D00CE2FC 0080 // If [Square]
+E00DF348 0002 // And inventory open
+E00D5C14 0000 // And chest selection index 0 (slot 3)
+300D4A71 0000 // Set item amount in chest slot 3 to 0
+```
 
 # Addresses
 
