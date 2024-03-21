@@ -20,10 +20,10 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 ```
 
 ## Change item in the chest
-Open chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot.
-* IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use amount modification cheats to fix this as needed after placing the item in your inventory.
-* Item image does not update during change, only when moving to inventory or reopening the box.
-* Item selection will not go past 99 ("Platform key"), as any items after that are either documents (can't be used from the inventory) or examined versions of previous items (Precinct Key -> Spade Key etc.).
+Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Select+Start]` to empty the slot.
+* IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
+* Item image does not update during change, but gets fixed when moving it to inventory or scrolling/reopening the chest.
+* Item selection will not go past item 99 ("Platform key"), as any items after that are not meant to go into inventory and cause glitches (documents etc.).
 
 ```
 D00CE2FC 0100 // If [Select]
