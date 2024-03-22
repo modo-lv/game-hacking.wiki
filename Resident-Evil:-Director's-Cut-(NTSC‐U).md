@@ -9,30 +9,40 @@ With Bazooka in inventory, press `[Select]` to switch it to Acid Rounds.
 ## Change Bazooka ammo to Acid
 With Bazooka in inventory, press `[L1]` to switch it to Acid Rounds.
 ```
-D00CF844 0004 // If [L1]
-E00C8784 0007 // And slot 1 is Regular Bazooka
+C00CF844 0004 // If [L1] then...
+E00C8784 0007 // If slot 1 is Regular Bazooka
 300C8784 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C8786 0007 // And slot 2 is Regular Bazooka
+E00C8786 0007 // If slot 2 is Regular Bazooka
 300C8786 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C8788 0007 // And slot 3 is Regular Bazooka
+E00C8788 0007 // If slot 3 is Regular Bazooka
 300C8788 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C878C 0007 // And slot 4 is Regular Bazooka
+E00C878C 0007 // If slot 4 is Regular Bazooka
 300C878C 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C878E 0007 // And slot 5 is Regular Bazooka
+E00C878E 0007 // If slot 5 is Regular Bazooka
 300C878E 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C878F 0007 // And slot 6 is Regular Bazooka
+E00C878F 0007 // If slot 6 is Regular Bazooka
 300C878F 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C8790 0007 // And slot 7 is Regular Bazooka
+E00C8790 0007 // If slot 7 is Regular Bazooka
 300C8790 0008 // Set to Acid
-D00CF844 0004 // If [L1]
-E00C8792 0007 // And slot 8 is Regular Bazooka
+E00C8792 0007 // If slot 8 is Regular Bazooka
 300C8792 0008 // Set to Acid
+E00C8784 0009 // If slot 1 is Flame Bazooka
+300C8784 0008 // Set to Acid
+E00C8786 0009 // If slot 2 is Flame Bazooka
+300C8786 0008 // Set to Acid
+E00C8788 0009 // If slot 3 is Flame Bazooka
+300C8788 0008 // Set to Acid
+E00C878C 0009 // If slot 4 is Flame Bazooka
+300C878C 0008 // Set to Acid
+E00C878E 0009 // If slot 5 is Flame Bazooka
+300C878E 0008 // Set to Acid
+E00C878F 0009 // If slot 6 is Flame Bazooka
+300C878F 0008 // Set to Acid
+E00C8790 0009 // If slot 7 is Flame Bazooka
+300C8790 0008 // Set to Acid
+E00C8792 0009 // If slot 8 is Flame Bazooka
+300C8792 0008 // Set to Acid
+00000000 FFFF
 ```
 
 
