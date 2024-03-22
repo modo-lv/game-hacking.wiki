@@ -20,6 +20,14 @@
 
 # GameShark codes for DuckStation/SwanStation
 
+## Open item box anywhere
+Press `[L1]+[Start]` to open item box in any location.
+```
+D00CF844 0804 // If [L1]+[Start] pressed
+E00C8457 0000 // And not in inventory
+300C8457 0003 // Trigger item box
+```
+
 ## Save anywhere w/o ribbons
 Press `[L1]+[Select]` to open the save menu at any point in the game, without needing Ink Ribbons (regular typewriters continue to use Ink Ribbons as normal).
 * IMPORTANT! Avoid saving in rooms where you plan to use an item on an in-game object (such as Slides on the Projector) if you have that item in your inventory, as the item can disappear (game confuses save menu with using item on the object).
