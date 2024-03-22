@@ -6,7 +6,7 @@ With Bazooka in inventory, press `[Circle]` to switch it to Flame Rounds.
 ```
 
 ## Change Bazooka ammo to Explosive
-With Bazooka in inventory, press `[Select]` to switch it to Acid Rounds.
+With Bazooka in inventory, press `[Select]` to switch it to Explosive Rounds.
 ```
 C00CF844 0100 // If [Select] then...
 E00C8784 0008 // If slot 1 is Acid Bazooka
