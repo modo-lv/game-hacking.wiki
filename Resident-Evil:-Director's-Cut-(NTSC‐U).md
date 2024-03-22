@@ -1,8 +1,38 @@
 # GameShark codes
 
-## Change Bazooka ammo type 
-With Bazooka in inventory, press `[Select]` to switch it to Explosive Rounds, `[L1]` to switch to Acid Rounds, and `[Circle]` to switch to Flame Rounds.
+## Change Bazooka ammo to Explosive
+With Bazooka in inventory, press `[Select]` to switch it to Acid Rounds.
 ```
+
+```
+
+## Change Bazooka ammo to Acid
+With Bazooka in inventory, press `[L1]` to switch it to Acid Rounds.
+```
+D00CF844 0004 // If [L1]
+E00C8784 0007 // And slot 1 is Regular Bazooka
+300C8784 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C8786 0007 // And slot 2 is Regular Bazooka
+300C8786 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C8788 0007 // And slot 3 is Regular Bazooka
+300C8788 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C878C 0007 // And slot 4 is Regular Bazooka
+300C878C 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C878E 0007 // And slot 5 is Regular Bazooka
+300C878E 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C878F 0007 // And slot 6 is Regular Bazooka
+300C878F 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C8790 0007 // And slot 7 is Regular Bazooka
+300C8790 0008 // Set to Acid
+D00CF844 0004 // If [L1]
+E00C8792 0007 // And slot 8 is Regular Bazooka
+300C8792 0008 // Set to Acid
 ```
 
 
