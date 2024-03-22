@@ -10,12 +10,12 @@ E00C8786 0008 // If slot 2 is Acid Bazooka
 300C8786 0007 // Set to Explosive
 E00C8788 0008 // If slot 3 is Acid Bazooka
 300C8788 0007 // Set to Explosive
-E00C878C 0008 // If slot 4 is Acid Bazooka
+E00C878A 0008 // If slot 4 is Acid Bazooka
+300C878A 0007 // Set to Explosive
+E00C878C 0008 // If slot 5 is Acid Bazooka
 300C878C 0007 // Set to Explosive
-E00C878E 0008 // If slot 5 is Acid Bazooka
+E00C878E 0008 // If slot 6 is Acid Bazooka
 300C878E 0007 // Set to Explosive
-E00C878F 0008 // If slot 6 is Acid Bazooka
-300C878F 0007 // Set to Explosive
 E00C8790 0008 // If slot 7 is Acid Bazooka
 300C8790 0007 // Set to Explosive
 E00C8792 0008 // If slot 8 is Acid Bazooka
@@ -48,12 +48,12 @@ E00C8786 0007 // If slot 2 is Regular Bazooka
 300C8786 0008 // Set to Acid
 E00C8788 0007 // If slot 3 is Regular Bazooka
 300C8788 0008 // Set to Acid
-E00C878C 0007 // If slot 4 is Regular Bazooka
+E00C878A 0007 // If slot 4 is Regular Bazooka
+300C878A 0008 // Set to Acid
+E00C878C 0007 // If slot 5 is Regular Bazooka
 300C878C 0008 // Set to Acid
-E00C878E 0007 // If slot 5 is Regular Bazooka
+E00C878E 0007 // If slot 6 is Regular Bazooka
 300C878E 0008 // Set to Acid
-E00C878F 0007 // If slot 6 is Regular Bazooka
-300C878F 0008 // Set to Acid
 E00C8790 0007 // If slot 7 is Regular Bazooka
 300C8790 0008 // Set to Acid
 E00C8792 0007 // If slot 8 is Regular Bazooka
@@ -86,12 +86,12 @@ E00C8786 0007 // If slot 2 is Explosive Bazooka
 300C8786 0009 // Set to Flame
 E00C8788 0007 // If slot 3 is Explosive Bazooka
 300C8788 0009 // Set to Flame
-E00C878C 0007 // If slot 4 is Explosive Bazooka
+E00C878A 0007 // If slot 4 is Explosive Bazooka
+300C878A 0009 // Set to Flame
+E00C878C 0007 // If slot 5 is Explosive Bazooka
 300C878C 0009 // Set to Flame
-E00C878E 0007 // If slot 5 is Explosive Bazooka
+E00C878E 0007 // If slot 6 is Explosive Bazooka
 300C878E 0009 // Set to Flame
-E00C878F 0007 // If slot 6 is Explosive Bazooka
-300C878F 0009 // Set to Flame
 E00C8790 0007 // If slot 7 is Explosive Bazooka
 300C8790 0009 // Set to Flame
 E00C8792 0007 // If slot 8 is Explosive Bazooka
