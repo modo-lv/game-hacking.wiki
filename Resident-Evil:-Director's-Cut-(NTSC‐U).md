@@ -19,7 +19,7 @@
 # GameShark codes
 
 ## Change Bazooka ammo
-Open inventory and press `[Select]` to change the ammo inside Bazooka to Explosive Rounds.
+Open inventory with Bazooka in it and press `[Select]` to change the ammo inside Bazooka to Explosive Rounds.
 ```
 E00C845B 0001 // If in inventory
 C00CF844 0100 // And [Select] pressed then...
@@ -58,7 +58,7 @@ E00C8792 0009 // If slot 8 is Flame Bazooka
 00000000 FFFF
 ```
 
-With Bazooka in inventory, press `[L3]` to switch it to Acid Rounds.
+Open inventory with Bazooka in it and press `[L3]` to change the ammo inside Bazooka to Acid Rounds.
 ```
 E00C845B 0001 // If in inventory
 C00CF844 0200 // And [L3] pressed then...
@@ -97,7 +97,7 @@ E00C8792 0009 // If slot 8 is Flame Bazooka
 00000000 FFFF
 ```
 
-With Bazooka in inventory, press `[R3]` to switch it to Flame Rounds.
+Open inventory with Bazooka in it and press `[R3]` to change the ammo inside Bazooka to Flame Rounds.
 ```
 E00C845B 0001 // If in inventory
 C00CF844 0400 // And [R3] pressed then...
