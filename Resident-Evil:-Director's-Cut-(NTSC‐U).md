@@ -21,119 +21,38 @@
 # GameShark codes
 
 ## Change Bazooka ammo
-Open inventory with Bazooka in it and press `[Select]` to change the ammo inside Bazooka to Explosive Rounds.
+Select Bazooka in player's inventory and press `[Select]` to change the ammo inside it to Explosive Rounds.
 ```
-E00C845B 0001 // If in inventory
-C00CF844 0100 // And [Select] pressed then...
-E00C8784 0008 // If slot 1 is Acid Bazooka
-300C8784 0007 // Set to Explosive
-E00C8786 0008 // If slot 2 is Acid Bazooka
-300C8786 0007 // Set to Explosive
-E00C8788 0008 // If slot 3 is Acid Bazooka
-300C8788 0007 // Set to Explosive
-E00C878A 0008 // If slot 4 is Acid Bazooka
-300C878A 0007 // Set to Explosive
-E00C878C 0008 // If slot 5 is Acid Bazooka
-300C878C 0007 // Set to Explosive
-E00C878E 0008 // If slot 6 is Acid Bazooka
-300C878E 0007 // Set to Explosive
-E00C8790 0008 // If slot 7 is Acid Bazooka
-300C8790 0007 // Set to Explosive
-E00C8792 0008 // If slot 8 is Acid Bazooka
-300C8792 0007 // Set to Explosive
-E00C8784 0009 // If slot 1 is Flame Bazooka
-300C8784 0007 // Set to Explosive
-E00C8786 0009 // If slot 2 is Flame Bazooka
-300C8786 0007 // Set to Explosive
-E00C8788 0009 // If slot 3 is Flame Bazooka
-300C8788 0007 // Set to Explosive
-E00C878A 0009 // If slot 4 is Flame Bazooka
-300C878A 0007 // Set to Explosive
-E00C878C 0009 // If slot 5 is Flame Bazooka
-300C878C 0007 // Set to Explosive
-E00C878E 0009 // If slot 6 is Flame Bazooka
-300C878E 0007 // Set to Explosive
-E00C8790 0009 // If slot 7 is Flame Bazooka
-300C8790 0007 // Set to Explosive
-E00C8792 0009 // If slot 8 is Flame Bazooka
-300C8792 0007 // Set to Explosive
-00000000 FFFF
+C40C845B 00000000 // If in inventory
+D7000000 00000100 // And [Select] pressed
+C40B7FEB 00000006 // And inventory selected item code is between 7...
+C30B7FEB 0000000A // ...and 9
+51010000 000B7FF3 // Write inventory selection index to register 00
+51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
+51020000 00000007 // Set the item code at the address to Explosive Bazooka.
+00000000 0000FFFF
 ```
 
-Open inventory with Bazooka in it and press `[L3]` to change the ammo inside Bazooka to Acid Rounds.
+Select Bazooka in player's inventory and press `[L3]` to change the ammo inside it to Acid Rounds.
 ```
-E00C845B 0001 // If in inventory
-C00CF844 0200 // And [L3] pressed then...
-E00C8784 0007 // If slot 1 is Regular Bazooka
-300C8784 0008 // Set to Acid
-E00C8786 0007 // If slot 2 is Regular Bazooka
-300C8786 0008 // Set to Acid
-E00C8788 0007 // If slot 3 is Regular Bazooka
-300C8788 0008 // Set to Acid
-E00C878A 0007 // If slot 4 is Regular Bazooka
-300C878A 0008 // Set to Acid
-E00C878C 0007 // If slot 5 is Regular Bazooka
-300C878C 0008 // Set to Acid
-E00C878E 0007 // If slot 6 is Regular Bazooka
-300C878E 0008 // Set to Acid
-E00C8790 0007 // If slot 7 is Regular Bazooka
-300C8790 0008 // Set to Acid
-E00C8792 0007 // If slot 8 is Regular Bazooka
-300C8792 0008 // Set to Acid
-E00C8784 0009 // If slot 1 is Flame Bazooka
-300C8784 0008 // Set to Acid
-E00C8786 0009 // If slot 2 is Flame Bazooka
-300C8786 0008 // Set to Acid
-E00C8788 0009 // If slot 3 is Flame Bazooka
-300C8788 0008 // Set to Acid
-E00C878A 0009 // If slot 4 is Flame Bazooka
-300C878A 0008 // Set to Acid
-E00C878C 0009 // If slot 5 is Flame Bazooka
-300C878C 0008 // Set to Acid
-E00C878E 0009 // If slot 6 is Flame Bazooka
-300C878E 0008 // Set to Acid
-E00C8790 0009 // If slot 7 is Flame Bazooka
-300C8790 0008 // Set to Acid
-E00C8792 0009 // If slot 8 is Flame Bazooka
-300C8792 0008 // Set to Acid
-00000000 FFFF
+C40C845B 00000000 // If in inventory
+D7000000 00000200 // And [L3] pressed
+C40B7FEB 00000006 // And inventory selected item code is between 7...
+C30B7FEB 0000000A // ...and 9
+51010000 000B7FF3 // Write inventory selection index to register 00
+51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
+51020000 00000008 // Set the item code at the address to Acid Bazooka.
+00000000 0000FFFF
 ```
 
-Open inventory with Bazooka in it and press `[R3]` to change the ammo inside Bazooka to Flame Rounds.
+Select Bazooka in player's inventory and press `[R3]` to change the ammo inside it to Flame Rounds.
 ```
-E00C845B 0001 // If in inventory
-C00CF844 0400 // And [R3] pressed then...
-E00C8784 0007 // If slot 1 is Explosive Bazooka
-300C8784 0009 // Set to Flame
-E00C8786 0007 // If slot 2 is Explosive Bazooka
-300C8786 0009 // Set to Flame
-E00C8788 0007 // If slot 3 is Explosive Bazooka
-300C8788 0009 // Set to Flame
-E00C878A 0007 // If slot 4 is Explosive Bazooka
-300C878A 0009 // Set to Flame
-E00C878C 0007 // If slot 5 is Explosive Bazooka
-300C878C 0009 // Set to Flame
-E00C878E 0007 // If slot 6 is Explosive Bazooka
-300C878E 0009 // Set to Flame
-E00C8790 0007 // If slot 7 is Explosive Bazooka
-300C8790 0009 // Set to Flame
-E00C8792 0007 // If slot 8 is Explosive Bazooka
-300C8792 0009 // Set to Flame
-E00C8784 0008 // If slot 1 is Acid Bazooka
-300C8784 0009 // Set to Flame
-E00C8786 0008 // If slot 2 is Acid Bazooka
-300C8786 0009 // Set to Flame
-E00C8788 0008 // If slot 3 is Acid Bazooka
-300C8788 0009 // Set to Flame
-E00C878A 0008 // If slot 4 is Acid Bazooka
-300C878A 0009 // Set to Flame
-E00C878C 0008 // If slot 5 is Acid Bazooka
-300C878C 0009 // Set to Flame
-E00C878E 0008 // If slot 6 is Acid Bazooka
-300C878E 0009 // Set to Flame
-E00C8790 0008 // If slot 7 is Acid Bazooka
-300C8790 0009 // Set to Flame
-E00C8792 0008 // If slot 8 is Acid Bazooka
-300C8792 0009 // Set to Flame
-00000000 FFFF
+C40C845B 00000000 // If in inventory
+D7000000 00000400 // And [R3] pressed
+C40B7FEB 00000006 // And inventory selected item code is between 7...
+C30B7FEB 0000000A // ...and 9
+51010000 000B7FF3 // Write inventory selection index to register 00
+51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
+51020000 00000009 // Set the item code at the address to Flame Bazooka.
+00000000 0000FFFF
 ```
