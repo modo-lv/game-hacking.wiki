@@ -18,7 +18,21 @@
 * `0x08`: Bazooka (Acid Rounds)
 * `0x09`: Bazooka (Flame Rounds)
 
-# GameShark codes
+# GameShark codes for DuckStation/SwanStation
+
+## Save anywhere w/o ribbons
+Press `[L1]+[Start]` to open the save menu at any point in the game, without needing Ink Ribbons (regular typewriters continue to use Ink Ribbons as normal).
+* IMPORTANT! Avoid saving in rooms where you plan to use an item on an in-game object (such as Slides on the Projector) if you have that item in your inventory, as the item can disappear (game confuses save menu with using item on the object).
+* IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and try to keep your saves to just after entering a room, and be extra cautious around scripted events.
+
+```
+C00CF844 0804 // If [L1]+[Start] pressed
+300C8456 0003 // Open save menu
+310343F3 0020 // Disable ink ribbon requirement
+00000000 FFFF // End if
+E00C8456 0004 // If save menu closing
+320343F3 0020 // Re-enable ink ribbon requirement
+```
 
 ## Change Bazooka ammo
 Select Bazooka in player's inventory and press `[Select]` to change the ammo inside it to Explosive Rounds.
