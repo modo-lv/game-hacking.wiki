@@ -1,9 +1,47 @@
 # GameShark codes
 
+## Change Bazooka ammo to Fire
+With Bazooka in inventory, press `[Circle]` to switch it to Flame Rounds.
+```
+```
+
 ## Change Bazooka ammo to Explosive
 With Bazooka in inventory, press `[Select]` to switch it to Acid Rounds.
 ```
-
+C00CF844 0100 // If [Select] then...
+E00C8784 0008 // If slot 1 is Acid Bazooka
+300C8784 0007 // Set to Explosive
+E00C8786 0008 // If slot 2 is Acid Bazooka
+300C8786 0007 // Set to Explosive
+E00C8788 0008 // If slot 3 is Acid Bazooka
+300C8788 0007 // Set to Explosive
+E00C878C 0008 // If slot 4 is Acid Bazooka
+300C878C 0007 // Set to Explosive
+E00C878E 0008 // If slot 5 is Acid Bazooka
+300C878E 0007 // Set to Explosive
+E00C878F 0008 // If slot 6 is Acid Bazooka
+300C878F 0007 // Set to Explosive
+E00C8790 0008 // If slot 7 is Acid Bazooka
+300C8790 0007 // Set to Explosive
+E00C8792 0008 // If slot 8 is Acid Bazooka
+300C8792 0007 // Set to Explosive
+E00C8784 0009 // If slot 1 is Flame Bazooka
+300C8784 0007 // Set to Explosive
+E00C8786 0009 // If slot 2 is Flame Bazooka
+300C8786 0007 // Set to Explosive
+E00C8788 0009 // If slot 3 is Flame Bazooka
+300C8788 0007 // Set to Explosive
+E00C878C 0009 // If slot 4 is Flame Bazooka
+300C878C 0007 // Set to Explosive
+E00C878E 0009 // If slot 5 is Flame Bazooka
+300C878E 0007 // Set to Explosive
+E00C878F 0009 // If slot 6 is Flame Bazooka
+300C878F 0007 // Set to Explosive
+E00C8790 0009 // If slot 7 is Flame Bazooka
+300C8790 0007 // Set to Explosive
+E00C8792 0009 // If slot 8 is Flame Bazooka
+300C8792 0007 // Set to Explosive
+00000000 FFFF
 ```
 
 ## Change Bazooka ammo to Acid
