@@ -17,6 +17,7 @@
 * `0x07`: Bazooka (Explosive Rounds)
 * `0x08`: Bazooka (Acid Rounds)
 * `0x09`: Bazooka (Flame Rounds)
+* `0x2F`: Ink Ribbon
 
 # GameShark codes for DuckStation/SwanStation
 
