@@ -23,7 +23,7 @@
 ## Open item box anywhere
 Press `[L1]+[Start]` to open item box in any location.
 ```
-D00CF844 0804 // If [L1]+[Start] pressed
+D00CF844 0820 // If [L1]+[Triangle] pressed
 E00C8457 0000 // And not in inventory
 300C8457 0003 // Trigger item box
 ```
@@ -34,7 +34,7 @@ Press `[L1]+[Select]` to open the save menu at any point in the game, without ne
 * IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and try to keep your saves to just after entering a room, and be extra cautious around scripted events.
 
 ```
-C00CF844 0104 // If [L1]+[Select] pressed
+C00CF844 0120 // If [L1]+[Circle] pressed
 300C8456 0003 // Open save menu
 310343F3 0020 // Disable ink ribbon requirement
 00000000 FFFF // End if
