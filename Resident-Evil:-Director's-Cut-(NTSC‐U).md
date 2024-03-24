@@ -2,7 +2,7 @@
 
 |Address|Type|Description|
 |-|-|-|
-| `800189E8` | Int8 | `2F`: Item code (of the Ink Ribbon) that save function tries to "spend" when saving game. |
+| `800189E8`* | Int8 | `2F`: Item code (of the Ink Ribbon) that save function tries to "spend" when saving game. |
 | `800BA008` | Int32 | Address of the first inventory item slot, i.e., `800C8784`. |
 | `800B7FEB` | Int8 | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Int8 | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
@@ -15,6 +15,8 @@
 | `800C8680` | Binary16 | Button pressed (only those from built-in mappings have flags) + action performed. <br /> `Bit 0`: Raise weapon <br /> `Bit 1`: Run <br /> `Bit 2`: [R1] <br /> `Bit 3`: [L1] <br /> `Bit 4`: [Circle] <br /> `Bit 5`: [Triangle] <br /> `Bit 6`: [Cross] <br /> `Bit 7`: [Square] <br /> `Bit 8`: Move forward <br /> `Bit 9`: Turn right <br /> `Bit 10`: Move backward <br /> `Bit 11`: Turn left <br /> `Bit 12`: [Up]  <br /> `Bit 13`: [Down] <br /> `Bit 14 + Bit 15`: Interact/shoot |
 | `800C8669` | Int8 | Which character is being played as.<br />`0x00`: Chris (mansion & helipad roof)<br/>`0x01`: Jill (mansion & helipad roof)<br />`0x03`: Rebecca<br />`0x04`: Chris (underground)<br />`0x05`: Jill (underground)<br />Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
 | `800C8784`-`800C8792` | (Int8+Int8)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
+
+* Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
 # Item types
 * `0x07`: Bazooka (Explosive Rounds)
