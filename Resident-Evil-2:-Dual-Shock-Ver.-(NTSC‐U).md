@@ -3,7 +3,7 @@
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
-| `80051B38`* | | Byte | `2F`: Item code (of the Ink Ribbon) that game checks for when determining whether to allow typewriter use. |
+| `80051B38`* | | Byte | `1E`: Item code (of the Ink Ribbon) that game checks for when determining whether to allow typewriter use. |
 | `0x0CE2FC` | | Int32 | Joker command.
 | `0x0CFB76` | | Binary8 | Misc. flags<br />`Bit 1`: Playing Original game. <br /> `Bit 2`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`Bit 3`: Playing Arrange game. <br /> `Bit 5`: In credits. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
