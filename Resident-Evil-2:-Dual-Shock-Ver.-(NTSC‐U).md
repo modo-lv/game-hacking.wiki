@@ -1,3 +1,20 @@
+# Addresses
+
+|Address (Disc 1)|Address (Disc 2)|Type|Description|
+|-|-|-|-|
+| `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
+| `0x0CE2FC` | | Int32 | Joker command.
+| `0x0CFB76` | | Binary8 | Misc. flags<br />`Bit 1`: Playing Original game. <br /> `Bit 2`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`Bit 3`: Playing Arrange game. <br /> `Bit 5`: In credits. |
+| `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
+| `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
+| `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
+| `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
+| `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
+| `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
+| `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
+| `0x0DF348` |  | Int8 | Loading trigger. <br />`0x00`: No loading (normal gameplay)<br />`0x01`: Load a room (door transition). Will freeze if the room ID is not set (address unknown). <br /> `0x02`: Load a menu. Will fade to black and back again if the menu to load is not set (see *Misc. flags*). |
+
+
 # GameShark codes
 
 ## Save anywhere (Disc 1)
@@ -88,19 +105,3 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A71 0000 // Set item amount in chest slot 3 to 0
 ```
-
-# Addresses
-
-|Address (Disc 1)|Address (Disc 2)|Type|Description|
-|-|-|-|-|
-| `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
-| `0x0CE2FC` | | Int32 | Joker command.
-| `0x0CFB76` | | Binary8 | Misc. flags<br />`Bit 1`: Playing Original game. <br /> `Bit 2`: Sets the save menu as the next menu to load with *Loading trigger*. Allows to save without having ribbons.<br />`Bit 3`: Playing Arrange game. <br /> `Bit 5`: In credits. |
-| `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
-| `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
-| `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
-| `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
-| `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
-| `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
-| `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
-| `0x0DF348` |  | Int8 | Loading trigger. <br />`0x00`: No loading (normal gameplay)<br />`0x01`: Load a room (door transition). Will freeze if the room ID is not set (address unknown). <br /> `0x02`: Load a menu. Will fade to black and back again if the menu to load is not set (see *Misc. flags*). |
