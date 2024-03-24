@@ -8,6 +8,7 @@
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
+| `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
