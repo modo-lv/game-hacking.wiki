@@ -3,8 +3,9 @@
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
-| `80051B38`* | | Byte | `1E`: Item code (of the Ink Ribbon) that game checks for when determining whether to allow typewriter use. |
-| `801C0BA4`* | | Instruction  | **Only when memory card binary overlay is loaded**, contains `2404001E` (assembly instruction `li a0,0x1e`). The last byte `1E` is the item code (of the Ink Ribbon) that the game will -1 when actually saving the game. |
+| `80051B38` | | MIPS | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to avoid this, but it won't work if the player's inventory is full (only empty slots match `0`). |
+| `80051B3C` | | MIPS | `0440000A` (`bltz v0,80051b68`): After determining Ink Ribbon presence (or not) in inventory, branches to the appropriate execution path. Can be patched to `04400000` to jump exclusively to the "ribbon found" path. |
+| `801C0BA4` | | MIPS | **Only when memory card binary overlay is loaded**, contains `2404001E` (assembly instruction `li a0,0x1e`). The last byte `1E` is the item code (of the Ink Ribbon) that the game will -1 when actually saving the game. |
 | `0x0CE2FC` | | Int32 | Joker command.
 | `0x0CFB76` | | Binary8 | Misc. flags<br />`02`: Playing Original game. <br /> `04`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`08`: Playing Arrange game. <br /> `20`: In credits. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
