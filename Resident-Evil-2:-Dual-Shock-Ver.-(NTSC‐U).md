@@ -14,7 +14,7 @@
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
-| `0x0DF348` |  | Int8 | Loading trigger. <br />`0x00`: No loading (normal gameplay)<br />`0x01`: Load a room (door transition). Will freeze if the room ID is not set (address unknown). <br /> `0x02`: Load a menu. Will fade to black and back again if the menu to load is not set (see *Misc. flags*). |
+| `0x0DF348` |  | Int8 | Screen overlay trigger/indicator. <br />`0x00`: No overlay (normal gameplay)<br />`0x01`: Load overlay. Will freeze if the target overlay is not set. <br /> `0x02`: Overlay showing. |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
