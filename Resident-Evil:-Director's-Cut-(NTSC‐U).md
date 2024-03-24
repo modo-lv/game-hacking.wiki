@@ -18,7 +18,7 @@
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
-# Item types
+# Item codes
 * `0x07`: Bazooka (Explosive Rounds)
 * `0x08`: Bazooka (Acid Rounds)
 * `0x09`: Bazooka (Flame Rounds)
