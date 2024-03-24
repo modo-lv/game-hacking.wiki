@@ -2,7 +2,7 @@
 
 |Address|Type|Description|
 |-|-|-|
-| `E00C8456` | Int32 | `0A008210`: `beq` assembly instruction used to check if the first item in the inventory matches *Target item*, when trying to "spend" and item from the inventory. If patched to `0A004210` (registers `a0,v0`->`v0,v0`, effectively comparing the target item to itself), will make the game think the item is in the inventory even when it isn't. |
+| `800189E8` | Int8 | `2F`: Item code (of the Ink Ribbon) that save function tries to "spend" when saving game. |
 | `800BA008` | Int32 | Address of the first inventory item slot, i.e., `800C8784`. |
 | `800B7FEB` | Int8 | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Int8 | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
@@ -32,19 +32,19 @@ E00C8457 0000 // And not in inventory
 300C8457 0003 // Trigger item box
 ```
 
-## Save anywhere
-Press `[L1]+[Circle]` to save in any room (requires Ink Ribbons). Press `[L1]+[R1]+[Circle]` to save in any room without using Ink Ribbons.
+## Save anywhere without Ink Ribbons
+Press `[L1]+[Circle]` to save in any room, without using a typewriter or Ink Ribbons (normal saving with typewriters is unchanged).
 * IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
 * IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
 ```
-D00CF844 002C // If [L1]+[Circle] pressed
-E00C8456 0000 // And save menu is closed
-800343D2 4210 // Patch item check instruction to save even without ribbons
 D00CF844 0024 // If [L1]+[Circle] pressed
 E00C8456 0000 // And save menu is closed
 300C8456 0003 // Open save menu
+D00CF844 002C // If [L1]+[Circle] pressed
+E00C8456 0000 // And save menu is closed
+800189E8 0000 // Set "spent during save" item code to nothing
 E00C8456 0004 // If save menu closing
-800343D2 8210 // Restore item check instruction
+800189E8 002F // Restore Ink Ribbon as the item to spend when saving
 ```
 
 ## Change Bazooka ammo
