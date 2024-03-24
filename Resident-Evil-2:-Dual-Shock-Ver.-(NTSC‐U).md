@@ -24,8 +24,8 @@
 # GameShark codes
 
 ## Save without ribbons
-With no ribbons, hold [L1] while interacting with a typewriter.
-To save ribbons, hold [L1] while the save screen is loading.
+* Without ribbons, hold `[L1]` when activating a typewriter to save for free.
+* If you have ribbons you want to keep, hold `[L1]` while the save screen is loading to save for free.
 
 ```
 D00CE2FC 0004 // If [L1] pressed
