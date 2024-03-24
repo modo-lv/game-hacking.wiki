@@ -16,7 +16,7 @@
 | `800C8669` | Int8 | Which character is being played as.<br />`0x00`: Chris (mansion & helipad roof)<br/>`0x01`: Jill (mansion & helipad roof)<br />`0x03`: Rebecca<br />`0x04`: Chris (underground)<br />`0x05`: Jill (underground)<br />Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
 | `800C8784`-`800C8792` | (Int8+Int8)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
 
-* Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
+*Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
 # Item types
 * `0x07`: Bazooka (Explosive Rounds)
