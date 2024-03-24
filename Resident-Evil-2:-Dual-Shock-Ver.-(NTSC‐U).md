@@ -14,7 +14,7 @@
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
-| `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No overlay (normal gameplay)<br />`1`: Subscreen loading (this includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen finished loading (menus stay open, door transitions finish and reset to `0`). |
+| `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No overlay (normal gameplay)<br />`1`: Subscreen loading (this includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen finished (menus stay open, door transitions end and reset to `0`). |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
