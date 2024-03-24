@@ -10,7 +10,7 @@
 | `0x0CFB76` | | Binary8 | Misc. flags<br />`02`: Playing Original game. <br /> `04`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`08`: Playing Arrange game. <br /> `20`: In credits. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
-| `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
+| `0x0D449C` |  | Int | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
@@ -41,13 +41,13 @@ E00DF348 0000 // And not in any subscreens
 ```
 
 ## Save anywhere (Disc 1)
-Press `[R1]+[Triangle]` to save game in any room. Will require use a ribbon, unless no-ribbon code is on as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
+Press `[L1]+[Triangle]` to save game in any room. Will require use a ribbon, unless no-ribbon code is on as well. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 ```
-D00CE2FC 0018 // If [R1]+[Triangle]
-E00DF348 0000 // And nothing loading
+D00CE2FC 0018 // If [L1]+[Triangle]
+E00DF348 0000 // And regular gameplay
 200CFB76 0004 // Set the save menu bit (add 4). Relies on the bit being 0.
-D00CE2FC 0018 // If [R1]+[Triangle]
-E00DF348 0000 // And nothing loading
+D00CE2FC 0018 // If [L1]+[Triangle]
+E00DF348 0000 // And regular gameplay
 300DF348 0002 // Load save menu
 ```
 
