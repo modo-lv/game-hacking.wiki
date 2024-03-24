@@ -24,9 +24,20 @@
 # GameShark codes
 
 ## Save without ribbons
+With no ribbons, hold [L1] while interacting with a typewriter.
+To save ribbons, hold [L1] while the save screen is loading.
 
 ```
-
+D00CE2FC 0004 // If [L1] pressed
+30051B3C 0000 // Patch ribbon checking on typewriter
+D00CE2FC 0004 // If [L1] pressed
+E00DF348 0002 // And in save screen
+D01C0BC4 FFFF // And memory card instruction loaded
+D01C0BC6 2442 // +++
+801C0BC4 0000 // Set the Ink Ribbon change to 0 (will be reverted when exiting save mode).
+D00CE2FC 0000 // If [nothing] pressed
+E00DF348 0000 // And not in any subscreens
+30051B3C 000A // Restore ribbon checking at typewriters
 ```
 
 ## Save anywhere (Disc 1)
