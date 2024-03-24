@@ -14,6 +14,7 @@
 | `800C8667` | Byte | Total number of items (non-empty slots) in the player inventory. |
 | `800C8680` | Binary16 | Button pressed (only those from built-in mappings have flags) + action performed. <br /> `Bit 0`: Raise weapon <br /> `Bit 1`: Run <br /> `Bit 2`: [R1] <br /> `Bit 3`: [L1] <br /> `Bit 4`: [Circle] <br /> `Bit 5`: [Triangle] <br /> `Bit 6`: [Cross] <br /> `Bit 7`: [Square] <br /> `Bit 8`: Move forward <br /> `Bit 9`: Turn right <br /> `Bit 10`: Move backward <br /> `Bit 11`: Turn left <br /> `Bit 12`: [Up]  <br /> `Bit 13`: [Down] <br /> `Bit 14 + Bit 15`: Interact/shoot |
 | `800C8669` | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
+| `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
 | `800C8784`-`800C8792` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
