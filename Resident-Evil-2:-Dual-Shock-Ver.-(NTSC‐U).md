@@ -6,7 +6,7 @@
 | `80051B38`* | | Byte | `1E`: Item code (of the Ink Ribbon) that game checks for when determining whether to allow typewriter use. |
 | `801C0BA4`* | | Byte | `1E`: Item code (of the Ink Ribbon) that the game will -1 when actually saving the game. **Has other values for other functionality when not in typewriter subscreen.** |
 | `0x0CE2FC` | | Int32 | Joker command.
-| `0x0CFB76` | | Binary8 | Misc. flags<br />`Bit 1`: Playing Original game. <br /> `Bit 2`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`Bit 3`: Playing Arrange game. <br /> `Bit 5`: In credits. |
+| `0x0CFB76` | | Binary8 | Misc. flags<br />`02`: Playing Original game. <br /> `04`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`08`: Playing Arrange game. <br /> `20`: In credits. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` |  | Int32 | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
