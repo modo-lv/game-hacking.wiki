@@ -25,7 +25,7 @@
 # GameShark codes for DuckStation/SwanStation
 
 ## Open item box anywhere
-Press `[L1]+[Start]` to open item box in any location.
+Press `[L1]+[Triangle]` to open item box in any location.
 ```
 D00CF844 0014 // If [L1]+[Triangle] pressed
 E00C8457 0000 // And not in inventory
