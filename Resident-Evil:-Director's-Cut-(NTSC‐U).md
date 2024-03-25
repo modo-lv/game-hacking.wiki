@@ -16,13 +16,14 @@
 | `800C8666` | Byte | Internal storage for an item type that the game is looking for in the player's inventory. <ul><li> Gets set to Ink Ribbon when player has clicked on a save slot in the save screen and the writing to memory card is about to start. </li></ul> |
 | `800C8667` | Byte | Total number of items (non-empty slots) in the player inventory. |
 | `800C8680` | BShort | Button pressed (only those from built-in mappings have flags) + action performed. <br /> `Bit 0`: Raise weapon <br /> `Bit 1`: Run <br /> `Bit 2`: [R1] <br /> `Bit 3`: [L1] <br /> `Bit 4`: [Circle] <br /> `Bit 5`: [Triangle] <br /> `Bit 6`: [Cross] <br /> `Bit 7`: [Square] <br /> `Bit 8`: Move forward <br /> `Bit 9`: Turn right <br /> `Bit 10`: Move backward <br /> `Bit 11`: Turn left <br /> `Bit 12`: [Up]  <br /> `Bit 13`: [Down] <br /> `Bit 14 + Bit 15`: Interact/shoot |
+| `000C8682` | BShort | Once-per-press button inputs that disappear after a few frames, effectively registering button presses but not continuous holding. |
 | `800C8669` | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
 | `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
 | `800C8784`-`800C8792` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
 | `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs caclculated from the inverse (`800B82FA`). |
-| `800CF848` | BShort | Once-per-press button inputs that disappear after a few frames, effectively registering button presses but not continuous holding. |
+| `800CF848` | BShort | Once-per-press button inputs, same as `000C8682`. |
 | `800CF84C` | BShort | Button inputs. |
-| `800CF850` | BShort | Once-per-press button inputs, same as `800CF848`. |
+| `800CF850` | BShort | Once-per-press button inputs, same as `000C8682`. |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
