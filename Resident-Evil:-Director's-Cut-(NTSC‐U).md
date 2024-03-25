@@ -20,7 +20,7 @@
 | `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
 | `800C8784`-`800C8792` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
 | `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs caclculated from the inverse (800B82FA). |
-| `800CF848` | BShort | Button inputs that only show up for a frame or so once per button press. |
+| `800CF848` | BShort | Once-per-press button inputs that disappear after a few frames, effectively registering button presses but not continuous holding. |
 | `800CF84C` | BShort | Button inputs. |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
