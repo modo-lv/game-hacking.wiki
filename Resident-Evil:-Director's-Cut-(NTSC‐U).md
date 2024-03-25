@@ -6,7 +6,8 @@
 | `800BA008` | Int | `800C8784`: Address of the first inventory item slot. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Byte | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
-| `800C51AC` | Byte | Player's life. Maximum value depends on character:<ul /><li>Chris: `0x8C`</li><li>Jill: `0x60`</li><li>Rebecca: `0x58`</li></ul> |
+| `800C51AC` | Byte | Current health. |
+| `800c5299` | Byte | Maximum health Training/Standard/Advanced: <br /> `B4`/`8C`/`64`: Chris <br /> `96`/`60`/`46`: Jill <br /> `8C`/`58`/`40`: Rebecca. |
 | `800B82F8` | Byte | Controller connected (`0`) or not (`FF`). |
 | `800B82FA` | BShort | Inverse buttons inputs ("max joker command"). |
 | `800B82F9` | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
