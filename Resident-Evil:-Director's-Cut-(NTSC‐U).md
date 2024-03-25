@@ -18,6 +18,7 @@
 | `800C8784`-`800C8792` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). |
 | `800CF844` | BShort | Button inputs. |
 | `800CF848` | BShort | Button inputs that only trigger once per press. |
+| `800CF84C` | BShort | Button inputs. |
 
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
