@@ -36,6 +36,12 @@
 
 # GameShark codes
 
+## Infinite health
+```
+C20C5299 0001 // Copy max health
+800C51AC 0000 // to current
+```
+
 ## Open item box anywhere
 Press `[L1]+[Triangle]` to open item box in any location.
 ```
