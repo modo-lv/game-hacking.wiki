@@ -69,6 +69,7 @@ E00DF348 0000 // And regular gameplay
 </details>
 
 <details><summary> Open chest anywhere (Disc 1) </summary>
+
 Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
 
 ```
