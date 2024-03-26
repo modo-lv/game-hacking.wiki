@@ -60,17 +60,17 @@ E00DF348 0000 ; And not in any subscreens
 
 Press `[L1]+[Left]` to save game in any room.
 
-* Will use a ribbon if available (unless a "no ribbon" code is activated as well), but will also work without.
+* Will require a ribbon (unless a "no ribbon" code is activated as well).
 * The location will be the same as the last normal save. If there haven't been normal saves yet, the location will be "Scenario 1st" and new game intro movies will play on load.
 * Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
 ```
-D00CE2FC 0014 // If [L1]+[Left]
-E00DF348 0000 // And regular gameplay
-200CFB76 0004 // Set the save menu bit (add 4). Relies on the bit being 0.
-D00CE2FC 0014 // If [L1]+[Left]
-E00DF348 0000 // And regular gameplay
-300DF348 0002 // Load save menu
+D00CE2FC 8004 // If [L1]+[Left]
+300CFBDF 00FF // Freeze player until text is finished
+D00CE2FC 8004 // If [L1]+[Left]
+800D449C 1B04 // Activate typewriter text
+D00CE2FC 8004 // If [L1]+[Left]
+800D449E 8005 // +++
 ```
 </details>
 
