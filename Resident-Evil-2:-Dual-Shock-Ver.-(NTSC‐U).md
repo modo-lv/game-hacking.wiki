@@ -7,7 +7,7 @@
 | `80051B3C` | | MIPS | `0440000A` (`bltz v0,80051b68`): Jumps to the rejection path if player doesn't have any Ink Ribbons. Can be patched to `04400000` to jump to the next instruction (as if Ribbons where present). |
 | `801C0BC4` | | MIPS | **Only when memory card binary overlay is loaded**, contains `2442FFFF` (assembly instruction `addiu v0,v0,-1`), which removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 | `0x0CE2FC` | | Int32 | Joker command.
-| `0x0CFB74` | | Bin32 | Misc. flags<br />`00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. <br /> `00100000`: Return to main menu. <br /> `04000000`: In-game text in English (clear the bit to switch to Japanese, excluding ). <br />`00080000`: Override English in-game text with Japanese. |
+| `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display in-game (subtitles / interaction messages) in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Override English in-game text with Japanese, including UI messages. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` |  | Int | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
@@ -23,22 +23,31 @@
 
 # GameShark codes
 
-## Save without ribbons
+<details>
+<summary>Switch text to Japanese</summary>
+```
+```
+</details>
+
+<details>
+<summary>Save without ribbons</summary>
+
 * Without ribbons, hold `[L1]` when activating a typewriter to save for free.
 * If you have ribbons you want to keep, hold `[L1]` while the save screen is loading to save for free.
 
 ```
-D00CE2FC 0004 // If [L1] pressed
-30051B3C 0000 // Patch ribbon checking on typewriter
-D00CE2FC 0004 // If [L1] pressed
-E00DF348 0002 // And in save screen
-D01C0BC4 FFFF // And memory card instruction loaded
-D01C0BC6 2442 // +++
-801C0BC4 0000 // Set the Ink Ribbon change to 0 (will be reverted when exiting save mode).
-D00CE2FC 0000 // If [nothing] pressed
-E00DF348 0000 // And not in any subscreens
-30051B3C 000A // Restore ribbon checking at typewriters
+D00CE2FC 0004 ; If [L1] pressed
+30051B3C 0000 ; Patch ribbon checking on typewriter
+D00CE2FC 0004 ; If [L1] pressed
+E00DF348 0002 ; And in save screen
+D01C0BC4 FFFF ; And memory card instruction loaded
+D01C0BC6 2442 ; +++
+801C0BC4 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save mode).
+D00CE2FC 0000 ; If [nothing] pressed
+E00DF348 0000 ; And not in any subscreens
+30051B3C 000A ; Restore ribbon checking at typewriters
 ```
+</details>
 
 ## Save anywhere (Disc 1)
 Press `[L1]+[Triangle]` to save game in any room. Will use a ribbon if available (unless no-ribbon code activated as well), but will also work without. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
