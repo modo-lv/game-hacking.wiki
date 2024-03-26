@@ -12,7 +12,7 @@
 | `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display (most) in-game text in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Display (most) in-game text in Japanese. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
-| `0x0D449C` |  | Int | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
+| `0x0D449C` | | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `0x80051B04`: standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
