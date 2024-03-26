@@ -3,10 +3,10 @@
 <details>
 <summary>Save without ribbons</summary>
 
-[L1] (default layout, will update if you change the button for "Item L. Turn") to disable 
+`[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
 
-* If you have no ribbons, hold [L1] while interacting with a typewriter to save for free.
-* If you have ribbons but don't want to spend them, press [L1] while the save menu is open.
+* If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
+* If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open.
 
 ```
 E00C8683 0008 ; If [Item left turn] ([L1] by default)
