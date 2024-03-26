@@ -5,7 +5,7 @@
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
-| `80051B38` | | MIPS | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to avoid this, but it won't work if the player's inventory is full (only empty slots match `0`). |
+| `80051B38` | | MIPS | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
 | `80051B3C` | | MIPS | `0440000A` (`bltz v0,80051b68`): Jumps to the rejection path if player doesn't have any Ink Ribbons. Can be patched to `04400000` to jump to the next instruction (as if Ribbons where present). |
 | `801C0BC4` | | MIPS | **Only when memory card binary overlay is loaded**, contains `2442FFFF` (assembly instruction `addiu v0,v0,-1`), which removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 | `0x0CE2FC` | | Int32 | Joker command.
