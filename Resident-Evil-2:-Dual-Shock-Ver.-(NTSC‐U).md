@@ -54,19 +54,19 @@ E00DF348 0000 ; And not in any subscreens
 </details>
 
 <details>
-<summary>Save anywhere (Disc 1)</summary>
+<summary>Save anywhere</summary>
 
-Press `[L1]+[Triangle]` to save game in any room.
+Press `[L1]+[Left]` to save game in any room.
 
 * Will use a ribbon if available (unless a "no ribbon" code is activated as well), but will also work without.
 * The location will be the same as the last normal save. If there haven't been normal saves yet, the location will be "Scenario 1st" and new game intro movies will play on load.
 * Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
 ```
-D00CE2FC 0014 // If [L1]+[Triangle]
+D00CE2FC 0014 // If [L1]+[Left]
 E00DF348 0000 // And regular gameplay
 200CFB76 0004 // Set the save menu bit (add 4). Relies on the bit being 0.
-D00CE2FC 0014 // If [L1]+[Triangle]
+D00CE2FC 0014 // If [L1]+[Left]
 E00DF348 0000 // And regular gameplay
 300DF348 0002 // Load save menu
 ```
