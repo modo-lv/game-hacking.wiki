@@ -43,15 +43,14 @@ Changes item descriptions and object interaction messages, and adds Japanese sub
 * If you have ribbons you want to keep, hold `[L1]` while the save screen is loading to save for free.
 
 ```
-D00CE2FC 0004 ; If [L1] pressed
-30051B3C 0000 ; Patch ribbon checking on typewriter
-D00CE2FC 0004 ; If [L1] pressed
+D00CE2FC 0004 ; If [L1]
+30051B3C 0000 ; Skip ribbon checking on typewriter
+E0051B3C 0000 ; If ribbon checking skipped
 E00DF348 0002 ; And in save screen
 D01C0BC4 FFFF ; And memory card instruction loaded
 D01C0BC6 2442 ; +++
-801C0BC4 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save mode).
+801C0BC4 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save screen).
 D00CE2FC 0000 ; If [nothing] pressed
-E00DF348 0000 ; And not in any subscreens
 30051B3C 000A ; Restore ribbon checking at typewriters
 ```
 </details>
@@ -66,12 +65,14 @@ Press `[L1]+[Left]` to save game in any room.
 * Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
 ```
-D00CE2FC 8004 // If [L1]+[Left]
-300CFBDF 00FF // Freeze player until text is finished
-D00CE2FC 8004 // If [L1]+[Left]
-800D449C 1B04 // Activate typewriter text
-D00CE2FC 8004 // If [L1]+[Left]
-800D449E 8005 // +++
+D00CE2FC 8004 ; If [L1]+[Left]
+E00DF348 0000 ; And no subscreens open
+D00D449C 0000 ; And no typewriter/box interaction trigger active
+800D449C 1B04 ; Start typewriter interaction trigger
+D00D449C 1B04 ; If trigger started
+800D449E 8005 ; Finish it
+E30E873C 0080 ; If any message is displayed
+300CFBDF 00FF ; Freeze player until text is finished
 ```
 </details>
 
