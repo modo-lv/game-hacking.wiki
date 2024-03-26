@@ -1,6 +1,21 @@
 # GameShark codes
 
 <details>
+<summary>Item chest anywhere</summary>
+
+Press `[L1]+[Right]` to access the item chest in any room or other location.
+
+* `[L1]`/`[Right]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"R. Turn".
+
+```
+D00CF844 0014 // If [L1]+[Triangle] pressed
+E00C8457 0000 // And not in inventory
+300C8457 0003 // Trigger item box
+```
+
+</details>
+
+<details>
 <summary>Save without ribbons</summary>
 
 * If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
@@ -84,14 +99,6 @@ E00C8456 0000 ; If save menu is closed
 ```
 C20C5299 0001 // Copy max health
 800C51AC 0000 // to current
-```
-
-## Open item box anywhere
-Press `[L1]+[Triangle]` to open item box in any location.
-```
-D00CF844 0014 // If [L1]+[Triangle] pressed
-E00C8457 0000 // And not in inventory
-300C8457 0003 // Trigger item box
 ```
 
 ## Change Bazooka ammo
