@@ -6,7 +6,7 @@
 `[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
 
 * If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
-* If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open.
+* If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open to save for free.
 
 ```
 E00C8683 0008 ; If [Item left turn] ([L1] by default)
