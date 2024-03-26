@@ -1,5 +1,7 @@
 # Addresses
 
+`MIPS` addresses modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
+
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
@@ -18,8 +20,6 @@
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
 | `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen in progress (includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen done (menus stay open, door transitions end and reset to `0`). |
 | `800E873C` | | Binary8 | `01`: Non-default response option selected. <br /> `80`: Message is currently displayed (and most likely waiting for user input). |
-
-*Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
 # GameShark codes
 
