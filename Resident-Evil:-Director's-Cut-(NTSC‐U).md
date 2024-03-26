@@ -28,8 +28,7 @@ Press `[L1]+[Left]` to save the game without a typewriter or using Ink Ribbons (
 * IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
 * IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
 
-`[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
-`[Left]` is the default button, will update accordingly if you change the in-game mapping for "L. Turn".
+`[L1]`/`[Left]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"L. Turn".
 
 ```
 D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
