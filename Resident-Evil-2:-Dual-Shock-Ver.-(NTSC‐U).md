@@ -58,14 +58,14 @@ D00CE2FC 0000 ; If [nothing] pressed
 <details>
 <summary>Save anywhere</summary>
 
-Press `[L1]+[Left]` to save game in any room.
+Press `[L1]+[Triangle]` to save game in any room.
 
 * Will require a ribbon (unless a "no ribbon" code is activated as well).
 * The location will be the same as the last normal save. If there haven't been normal saves yet, the location will be "Scenario 1st" and new game intro movies will play on load.
 * Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
 ```
-D00CE2FC 8004 ; If [L1]+[Left]
+D00CE2FC 0014 ; If [L1]+[Triangle]
 E00DF348 0000 ; And no subscreens open
 D00D449C 0000 ; And no typewriter/box interaction trigger active
 800D449C 1B04 ; Start typewriter interaction trigger
