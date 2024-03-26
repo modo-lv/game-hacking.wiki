@@ -3,20 +3,41 @@
 <details>
 <summary>Save without ribbons</summary>
 
-`[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
-
 * If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
 * If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open to save for free.
 
+`[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
+
 ```
-E00C8683 0008 ; If [Item left turn] ([L1] by default)
+E00C8681 0008 ; If [Item left turn] ([L1] by default)
 30038664 0001 ; Bypass ribbon checking
-E00C8683 0008 ; If [Item left turn] ([L1] by default)
+E00C8681 0008 ; If [Item left turn] ([L1] by default)
 300189E6 0008 ; Bypass ribbon spending
 E10C8681 0008 ; If not [item left turn] ([L1] by default)
 30038664 0009 ; Restore ribbon checking
 E10C8681 0008 ; If not [item left turn] ([L1] by default)
 E00C8456 0000 ; And save menu is closed
+300189E6 0000 ; Restore ribbon spending
+```
+</details>
+
+<details>
+<summary>Save anywhere</summary>
+
+Press `[L1]+[Left]` to save the game without a typewriter or using Ink Ribbons (does not affect normal typewriters).
+* IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
+* IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
+
+`[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
+`[Left]` is the default button, will update accordingly if you change the in-game mapping for "L. Turn".
+
+```
+D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
+300189E6 0008 ; Bypass ribbon spending
+D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
+E00C8456 0000 ; And save menu is closed
+300C8456 0003 ; Open save menu
+E00C8456 0000 ; If save menu is closed
 300189E6 0000 ; Restore ribbon spending
 ```
 </details>
@@ -74,21 +95,6 @@ Press `[L1]+[Triangle]` to open item box in any location.
 D00CF844 0014 // If [L1]+[Triangle] pressed
 E00C8457 0000 // And not in inventory
 300C8457 0003 // Trigger item box
-```
-
-## Save anywhere without Ink Ribbons
-Press `[L1]+[Circle]` to save in any room, without using a typewriter or Ink Ribbons (normal saving with typewriters is unchanged).
-* IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
-* IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
-```
-D00CF844 0024 // If [L1]+[Circle] pressed
-E00C8456 0000 // And save menu is closed
-300C8456 0003 // Open save menu
-D00CF844 002C // If [L1]+[Circle] pressed
-E00C8456 0000 // And save menu is closed
-800189E8 0000 // Set "spent during save" item code to nothing
-E00C8456 0004 // If save menu closing
-800189E8 002F // Restore Ink Ribbon as the item to spend when saving
 ```
 
 ## Change Bazooka ammo
