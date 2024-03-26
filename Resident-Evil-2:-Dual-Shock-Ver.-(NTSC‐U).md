@@ -1,6 +1,6 @@
 # Addresses
 
-`MIPS` addresses modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
+`MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
