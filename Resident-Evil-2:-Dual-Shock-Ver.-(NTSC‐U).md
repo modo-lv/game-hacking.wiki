@@ -56,7 +56,11 @@ E00DF348 0000 ; And not in any subscreens
 <details>
 <summary>Save anywhere (Disc 1)</summary>
 
-Press `[L1]+[Triangle]` to save game in any room. Will use a ribbon if available (unless no-ribbon code activated as well), but will also work without. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
+Press `[L1]+[Triangle]` to save game in any room.
+
+* Will use a ribbon if available (unless a "no ribbon" code is activated as well), but will also work without.
+* The location will be the same as the last normal save. If there haven't been normal saves yet, the location will be "Scenario 1st" and new game intro movies will play on load.
+* Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
 ```
 D00CE2FC 0014 // If [L1]+[Triangle]
