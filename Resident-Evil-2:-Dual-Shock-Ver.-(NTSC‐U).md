@@ -7,7 +7,7 @@
 | `80051B3C` | | MIPS | `0440000A` (`bltz v0,80051b68`): Jumps to the rejection path if player doesn't have any Ink Ribbons. Can be patched to `04400000` to jump to the next instruction (as if Ribbons where present). |
 | `801C0BC4` | | MIPS | **Only when memory card binary overlay is loaded**, contains `2442FFFF` (assembly instruction `addiu v0,v0,-1`), which removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 | `0x0CE2FC` | | Int32 | Joker command.
-| `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display in-game (subtitles / interaction messages) in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Override English in-game text with Japanese, including UI messages. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
+| `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display (most) in-game text in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Display (most) in-game text in Japanese. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` |  | Int | `0x80051B04` triggers the typewriter text, leading to save menu (if player has ribbons in inventory). |
@@ -25,7 +25,11 @@
 
 <details>
 <summary>Switch text to Japanese</summary>
+
+Changes item descriptions and object interaction messages, and adds Japanese subtitles to in-game dialog (movies, files, menus etc. remain in English).
+
 ```
+310CFB75 00000008 ; Set the Japanese language flag.
 ```
 </details>
 
