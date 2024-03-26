@@ -53,8 +53,11 @@ E00DF348 0000 ; And not in any subscreens
 ```
 </details>
 
-## Save anywhere (Disc 1)
+<details>
+<summary>Save anywhere (Disc 1)</summary>
+
 Press `[L1]+[Triangle]` to save game in any room. Will use a ribbon if available (unless no-ribbon code activated as well), but will also work without. The save file will have generic location ("LeonA / ?? / Scenario 1st"), and intro cutscenes will play on load. Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
+
 ```
 D00CE2FC 0014 // If [L1]+[Triangle]
 E00DF348 0000 // And regular gameplay
@@ -63,16 +66,19 @@ D00CE2FC 0014 // If [L1]+[Triangle]
 E00DF348 0000 // And regular gameplay
 300DF348 0002 // Load save menu
 ```
+</details>
 
-## Open chest anywhere (Disc 1)
+<details><summary> Open chest anywhere (Disc 1) </summary>
 Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
 
 ```
 D00CE2FC 0024 ; If [L1]+[Circle]
 300D5C00 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
+</details>
 
-## Change item in the chest
+<details><summary> Change item in the chest</summary>
+
 Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Square]` to empty the slot.
 * IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
 * Item image does not update during change, but gets fixed when moving it to inventory or scrolling/reopening the chest.
@@ -107,11 +113,13 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A70 0000 // Set item in chest slot 3 to 0
 ```
+</details>
+<details><summary> Change item amount in the chest</summary>
 
-## Change item amount in the chest
 Open an item chest, make sure the default item slot is selected and move the cursor to it. Press `[Left]` to decrease item amount, or `[Right]` to increase. Press `[Square]` to set the amount to 0.
 * IMPORTANT! Even items without visible numbers can have amounts, particularly keys. Just like a gun has ammo, a key has a "number of uses" that decreases with every unlocked door, and the game will ask to discard the key when this amount goes from 1 to 0.
 * Items with actual ammo (guns, ammo boxes), become infinite use if their amount is set to 255. It will reset back to normal maximum if the gun/ammo box is combined with another.
+
 ```
 D00CE2FC 8000 // If [Left]
 E00DF348 0002 // And inventory open
@@ -141,3 +149,4 @@ E00DF348 0002 // And inventory open
 E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A71 0000 // Set item amount in chest slot 3 to 0
 ```
+</details>
