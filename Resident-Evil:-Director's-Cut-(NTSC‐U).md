@@ -1,3 +1,26 @@
+# GameShark codes
+
+<details>
+<summary>Save without ribbons</summary>
+
+[L1] (default layout, will update if you change the button for "Item L. Turn") to disable 
+
+* If you have no ribbons, hold [L1] while interacting with a typewriter to save for free.
+* If you have ribbons but don't want to spend them, press [L1] while the save menu is open.
+
+```
+E00C8683 0008 ; If [Item left turn] ([L1] by default)
+30038664 0001 ; Bypass ribbon checking
+E00C8683 0008 ; If [Item left turn] ([L1] by default)
+300189E6 0008 ; Bypass ribbon spending
+E10C8681 0008 ; If not [item left turn] ([L1] by default)
+30038664 0009 ; Restore ribbon checking
+E10C8681 0008 ; If not [item left turn] ([L1] by default)
+E00C8456 0000 ; And save menu is closed
+300189E6 0000 ; Restore ribbon spending
+```
+</details>
+
 # Addresses
 
 |Address|Type|Description|
