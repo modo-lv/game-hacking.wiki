@@ -1,58 +1,5 @@
-# GameShark codes
-
-<details>
-<summary>Item chest anywhere</summary>
-
-Press `[L1]+[Right]` to access the item chest in any room or other location.
-
-* `[L1]`/`[Right]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"R. Turn".
-
-```
-D00CF844 0014 // If [L1]+[Triangle] pressed
-E00C8457 0000 // And not in inventory
-300C8457 0003 // Trigger item box
-```
-
-</details>
-
-<details>
-<summary>Save without ribbons</summary>
-
-* If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
-* If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open to save for free.
-* `[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
-
-```
-E00C8681 0008 ; If [Item left turn] ([L1] by default)
-30038664 0001 ; Bypass ribbon checking
-E00C8681 0008 ; If [Item left turn] ([L1] by default)
-300189E6 0008 ; Bypass ribbon spending
-E10C8681 0008 ; If not [item left turn] ([L1] by default)
-30038664 0009 ; Restore ribbon checking
-E10C8681 0008 ; If not [item left turn] ([L1] by default)
-E00C8456 0000 ; And save menu is closed
-300189E6 0000 ; Restore ribbon spending
-```
-</details>
-
-<details>
-<summary>Save anywhere</summary>
-
-Press `[L1]+[Left]` to save the game without a typewriter or using Ink Ribbons (does not affect normal typewriters).
-* IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
-* IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
-* `[L1]`/`[Left]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"L. Turn".
-
-```
-D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
-300189E6 0008 ; Bypass ribbon spending
-D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
-E00C8456 0000 ; And save menu is closed
-300C8456 0003 ; Open save menu
-E00C8456 0000 ; If save menu is closed
-300189E6 0000 ; Restore ribbon spending
-```
-</details>
+# Notes
+* It appears the game originally (during development) had up to 12 inventory slots for characters, as there are 8 bytes after the last inventory slot that are never used in normal game. But when the game starts an autoplay scene, it copies the items meant for that scene to the character's inventory, and the copying always copies over 24 bytes (12 item types + amount for each), not 16. Also several autoplay scenarios have item-like values in those extra bytes (like `020F` - a handgun with 15 bullets) that would correspond to inventory slots 9-12.
 
 # Addresses
 
@@ -137,3 +84,59 @@ C30B7FEB 0000000A // ...and 9
 51020000 00000009 // Set the item code at the address to Flame Bazooka.
 00000000 0000FFFF
 ```
+
+# GameShark codes
+
+<details>
+<summary>Item chest anywhere</summary>
+
+Press `[L1]+[Right]` to access the item chest in any room or other location.
+
+* `[L1]`/`[Right]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"R. Turn".
+
+```
+D00CF844 0014 // If [L1]+[Triangle] pressed
+E00C8457 0000 // And not in inventory
+300C8457 0003 // Trigger item box
+```
+
+</details>
+
+<details>
+<summary>Save without ribbons</summary>
+
+* If you have no ribbons, hold `[L1]` while interacting with a typewriter to save for free.
+* If you have ribbons but don't want to spend them, press `[L1]` while the save menu is open to save for free.
+* `[L1]` is the default button, will update accordingly if you change the in-game mapping for "Item L. Turn".
+
+```
+E00C8681 0008 ; If [Item left turn] ([L1] by default)
+30038664 0001 ; Bypass ribbon checking
+E00C8681 0008 ; If [Item left turn] ([L1] by default)
+300189E6 0008 ; Bypass ribbon spending
+E10C8681 0008 ; If not [item left turn] ([L1] by default)
+30038664 0009 ; Restore ribbon checking
+E10C8681 0008 ; If not [item left turn] ([L1] by default)
+E00C8456 0000 ; And save menu is closed
+300189E6 0000 ; Restore ribbon spending
+```
+</details>
+
+<details>
+<summary>Save anywhere</summary>
+
+Press `[L1]+[Left]` to save the game without a typewriter or using Ink Ribbons (does not affect normal typewriters).
+* IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
+* IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
+* `[L1]`/`[Left]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"L. Turn".
+
+```
+D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
+300189E6 0008 ; Bypass ribbon spending
+D00C8680 0808 ; If [Item left turn]+[Left turn] ([L1]+[Left] by default)
+E00C8456 0000 ; And save menu is closed
+300C8456 0003 ; Open save menu
+E00C8456 0000 ; If save menu is closed
+300189E6 0000 ; Restore ribbon spending
+```
+</details>
