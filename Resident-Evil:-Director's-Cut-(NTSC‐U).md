@@ -1,5 +1,5 @@
 # Notes
-* It appears the game originally (during development) had up to 12 inventory slots for characters, as there are 8 bytes after the last inventory slot that are never used in normal game. But when the game starts an autoplay scene, it copies the items meant for that scene to the character's inventory, and the copying always copies over 24 bytes (12 item types + amount for each), not 16. Also several autoplay scenarios have item-like values in those extra bytes (like `020F` - a handgun with 15 bullets) that would correspond to inventory slots 9-12.
+* It appears the game originally (during development) had up to 12 inventory slots for characters, as there are 8 bytes after the last inventory slot that are never used in normal game. But when the game starts an autoplay scene, it copies the items meant for that scene to the character's inventory, and the copying always copies over 24 bytes (12 items + amount for each), not 16. Also several autoplay scenarios have item-like values in those extra bytes (like `020F` - a handgun with 15 bullets) that would correspond to inventory slots 9-12.
 
 # Addresses
 
