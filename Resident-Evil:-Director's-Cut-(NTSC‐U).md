@@ -46,15 +46,6 @@
 # GameShark codes
 
 <details>
-<summary>Infinite health</summary>
-
-```
-C20C5299 0001 // Copy max health
-800C51AC 0000 // to current
-```
-</details>
-
-<details>
 <summary>Change Bazooka ammo</summary>
 
 Select Bazooka in player's inventory and press `[Select]` to change the ammo inside it to Explosive Rounds.
@@ -144,5 +135,28 @@ D0090518 85FC ; If typewriter has been triggered
 80090518 B040 ; Restore normal function
 D00C8680 0A00 ; If [Item left turn]+[Dash] ([L1]+[Square] by default)
 80090518 85FC ; Trigger typewriter
+```
+</details>
+
+
+<details>
+<summary>Infinite health</summary>
+
+```
+C20C5299 0001 // Copy max health
+800C51AC 0000 // to current
+```
+</details>
+
+
+<details>
+<summary>Infinite ammo (except flamethrower)</summary>
+
+```
+D00CF844 0008 ; If [R1]
+8003F570 0000 ; Disable ammo spending
+D10CF844 0008 ; If not [R1]
+D10CF844 0048 ; And not [R1]+[X]
+8003F570 FFFF ; (Re)set ammo spending to normal
 ```
 </details>
