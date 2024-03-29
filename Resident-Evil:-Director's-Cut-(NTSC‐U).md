@@ -1,5 +1,7 @@
 # Memory addresses
 
+`MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
+
 |Address|Type|Description|
 |-|-|-|
 | `800189E4` | MIPS | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
@@ -30,8 +32,6 @@
 | `800CF848` | BShort | Once-per-press version of `800CF844` that disappears after a frame, effectively registering single presses but not continuous holding. |
 | `800CF84C` | BShort | Button inputs. |
 | `800CF850` | BShort | Once-per-press button inputs, same as `000C8682`. |
-
-*Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
 # Item types
 * `02`: Beretta
