@@ -40,14 +40,20 @@
 
 # GameShark codes
 
-## Infinite health
+<details>
+<summary>Infinite health</summary>
+
 ```
 C20C5299 0001 // Copy max health
 800C51AC 0000 // to current
 ```
+</details>
 
-## Change Bazooka ammo
+<details>
+<summary>Change Bazooka ammo</summary>
+
 Select Bazooka in player's inventory and press `[Select]` to change the ammo inside it to Explosive Rounds.
+
 ```
 C40C845B 00000000 // If in inventory
 D7000000 00000100 // And [Select] pressed
@@ -60,6 +66,7 @@ C30B7FEB 0000000A // ...and 9
 ```
 
 Select Bazooka in player's inventory and press `[L3]` to change the ammo inside it to Acid Rounds.
+
 ```
 C40C845B 00000000 // If in inventory
 D7000000 00000200 // And [L3] pressed
@@ -72,6 +79,7 @@ C30B7FEB 0000000A // ...and 9
 ```
 
 Select Bazooka in player's inventory and press `[R3]` to change the ammo inside it to Flame Rounds.
+
 ```
 C40C845B 00000000 // If in inventory
 D7000000 00000400 // And [R3] pressed
@@ -82,8 +90,7 @@ C30B7FEB 0000000A // ...and 9
 51020000 00000009 // Set the item code at the address to Flame Bazooka.
 00000000 0000FFFF
 ```
-
-# GameShark codes
+</details>
 
 <details>
 <summary>Item chest anywhere</summary>
