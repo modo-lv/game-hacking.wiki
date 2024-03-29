@@ -24,6 +24,29 @@
 | `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen in progress (includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen done (menus stay open, door transitions end and reset to `0`). |
 | `800E873C` | | Binary8 | `01`: Non-default response option selected. <br /> `80`: Message is currently displayed (and most likely waiting for user input). |
 
+# Binary overlays
+
+RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file has a set address location where it needs to be placed in order to function correctly as part of the main code.
+| File | Load address |
+|-|-|
+| `CONFIG.BIN` | `801BFA18` |
+| `DIEDEMO.BIN` | `80190000` |
+| `ENDING.BIN` | `8011A000` |
+| `MEM_CARD.BIN` | `801BFA18` |
+| `OPENING.BIN` | `801BFA18` |
+| `RESULT.BIN` | `80158000` |
+| `SELECT.BIN` |  `801BFA18` |
+| `STAGE1.BIN` | (unknown) |
+| `STAGE2.BIN` | (unknown) |
+| `STAGE3.BIN` | (unknown) |
+| `STAGE4.BIN` | (unknown) |
+| `STAGE5.BIN` | (unknown) |
+| `STAGE6.BIN` | (unknown) |
+| `STAGE7.BIN` | (unknown) |
+| `TITLE.BIN` | `80190000` |
+
+
+
 # GameShark codes
 
 <details>
