@@ -110,31 +110,27 @@ E00C8457 0000 ; And not in inventory
 ```
 E00C8681 0008 ; If [Item left turn] ([L1] by default)
 30038664 0001 ; Bypass ribbon checking
-E00C8681 0008 ; If [Item left turn] ([L1] by default)
+E0038664 0001 ; If ribbon checking bypassed
 300189E6 0008 ; Bypass ribbon spending
-E10C8681 0008 ; If not [item left turn] ([L1] by default)
-30038664 0009 ; Restore ribbon checking
-E10C8681 0008 ; If not [item left turn] ([L1] by default)
-E00C8456 0000 ; And save menu is closed
-300189E6 0000 ; Restore ribbon spending
+E00C8456 0004 ; If save menu is closing
+30038664 0009 ; (Re)set ribbon checking to normal
+E0038664 0009 ; If ribbon checking normal
+300189E6 0000 ; (Re)set ribbon spending to normal
 ```
 </details>
 
 <details>
 <summary>Save anywhere</summary>
 
-Press `[L1]+[Square]` to save the game without a typewriter or using Ink Ribbons (does not affect normal typewriters).
+Press `[L1]+[Square]` to access a typewriter in any room.
 * IMPORTANT! Don't save in rooms if you have an item in your inventory that you can use on an object in that room (such as Slides on the Projector). The item is likely to disappear (game confuses save menu with using item on the object).
 * IMPORTANT! Saving in non-standard locations can cause glitches when you load the game. Use multiple slots and save just after entering a room, and be extra cautious around scripted events.
 * `[L1]`/`[Square]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"Dash".
 
 ```
+D0090518 85FC ; If typewriter has been triggered
+80090518 B040 ; Restore normal function
 D00C8680 0A00 ; If [Item left turn]+[Dash] ([L1]+[Square] by default)
-300189E6 0008 ; Bypass ribbon spending
-D00C8680 0A00 ; If [Item left turn]+[Dash] ([L1]+[Square] by default)
-E00C8456 0000 ; And save menu is closed
-300C8456 0003 ; Open save menu
-E00C8456 0000 ; If save menu is closed
-300189E6 0000 ; Restore ribbon spending
+80090518 85FC ; Trigger typewriter
 ```
 </details>
