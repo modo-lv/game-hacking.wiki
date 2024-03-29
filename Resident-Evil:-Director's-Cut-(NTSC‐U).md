@@ -33,10 +33,14 @@
 *Addresses that modify assembly instructions, `Interpreter` emulator CPU setting recommended (instead of `Recompiler`).
 
 # Item types
-* `0x07`: Bazooka (Explosive Rounds)
-* `0x08`: Bazooka (Acid Rounds)
-* `0x09`: Bazooka (Flame Rounds)
-* `0x2F`: Ink Ribbon
+* `02`: Beretta
+* `04`: Colt Python (Dum Dum Rounds) (cut content, gets replaced in inventory by a handgun)
+* `07`: Bazooka (Explosive Rounds)
+* `08`: Bazooka (Acid Rounds)
+* `09`: Bazooka (Flame Rounds)
+* `0B`: Clip
+* `0D`: Dum Dum Rounds (cut content)
+* `2F`: Ink Ribbon
 
 # GameShark codes
 
