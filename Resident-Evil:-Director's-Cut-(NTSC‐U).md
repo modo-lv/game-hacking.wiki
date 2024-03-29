@@ -87,14 +87,14 @@ C30B7FEB 0000000A // ...and 9
 <details>
 <summary>Item chest anywhere</summary>
 
-Press `[L1]+[Right]` to access the item chest in any room or other location.
+Press `[L1]+[Triangle]` to access the item chest in any room or other location.
 
-* `[L1]`/`[Right]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"R. Turn".
+* `[L1]`/`[Triangle]` are the default buttons, will update accordingly if you change the in-game mapping for "Item L. Turn"/"Cancel".
 
 ```
-D00CF844 0014 // If [L1]+[Triangle] pressed
-E00C8457 0000 // And not in inventory
-300C8457 0003 // Trigger item box
+D00C8680 8800 ; If [L1]+[Triangle] pressed
+E00C8457 0000 ; And not in inventory
+300C8457 0003 ; Trigger item box
 ```
 
 </details>
