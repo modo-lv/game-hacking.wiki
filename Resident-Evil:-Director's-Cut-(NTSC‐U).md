@@ -155,6 +155,8 @@ C20C5299 0001 // Copy max health
 ```
 D00CF844 0008 ; If [R1]
 8003F570 0000 ; Disable ammo spending
+D00CF844 0048 ; If [R1]+[X]
+8003F570 0000 ; Disable ammo spending
 D10CF844 0008 ; If not [R1]
 D10CF844 0048 ; And not [R1]+[X]
 8003F570 FFFF ; (Re)set ammo spending to normal
