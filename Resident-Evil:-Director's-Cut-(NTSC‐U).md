@@ -1,4 +1,4 @@
-# Addresses
+# Memory addresses
 
 |Address|Type|Description|
 |-|-|-|
