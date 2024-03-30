@@ -4,11 +4,15 @@
 
 |Address|Type|Description|
 |-|-|-|
+| `8001246C` | MIPS | `23104300` (`subu v0,v0,v1). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health substract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Advanced mode. |
+| `80012484` | MIPS | Same as `8001246C`, but for Standard mode. |
+| `80012444` | MIPS | Same as `8001246C`, but for Training mode. |
 | `800189E4` | MIPS | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
 | `800189E8` | MIPS | `2F000224` (`_li v0,0x2F`). Part of the save menu routine, sets the **Target Item** to `2F` (Ink Ribbon), to be "spent" on save. Patching to `00` does avoid ribbon loss, however it will make the game look for the `00` byte in player's inventory and beyond (the limit for the search is set to 256 item slots in a row, and loops around if the item isn't found), and modify the byte and the one after it (which is where the amount of the item would be stored). This could potentially corrupt memory, so it's safer to modify `800189E4` instruction instead. |
 | `800343B4` | MIPS | `47008210` (`beq a0,v0,800344D4`). Part of the "spend item" subroutine, skips the whole thing if the **Target Item** is `D` ("Dum Dum Rounds", ammo type cut from the game). Patching the `82` byte to `84` will instead compare the **Target Item** to itself, thus always skipping the rest of the function and preventing item expenditure. Does not seem to apply to gun ammo. |
 | `80038664` | MIPS | `09 00 40 04` (`bltz v0,8003868c`). Part of the typewriter activation subroutine, jumps to the rejection message if player has no ribbons. Patching `09`->`01` changes the target address to success, always showing the "use Ink Ribbon?" prompt and allowing access to save menu. The actual act of saving will lead to to a freeze (unless other modifications are made to prevent it), because the game will try to look for the ink ribbon forever (there's an infinite loop bug with the item finding code). |
 | `8003F574` | MIPS | `FFFF4224` (`addiu v0,v0,-1`). Changes the ammo amount when a gun is fired. Patching `FFFF`->`0000` changes the `-1` to `0`, giving all guns infinite ammo (except flamethrower, which is processed by some other subroutine).
+| `8008BEFA` | Byte | Amount of damage that a 
 | `80090518` | Address | `8003B040`. Address of a routine that gets called every frame. Replacing the address will call that routine instead. |
 | `800BA008` | Int | `800C8784`: Address of the first inventory item slot. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
