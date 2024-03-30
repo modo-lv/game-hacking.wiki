@@ -4,7 +4,7 @@
 
 |Address|Type|Description|
 |-|-|-|
-| `80012444` | MIPS | `23104300` (`subu v0,v0,v1). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health substract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
+| `80012444` | MIPS | `23104300` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health substract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
 | `8001246C` | MIPS | Same as `80012444`, but for Advanced mode. |
 | `80012484` | MIPS | Same as `8001246C`, but for Standard mode. |
 | `800189E4` | MIPS | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
