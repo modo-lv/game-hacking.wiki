@@ -4,5 +4,5 @@
 
 |Address|Type|Description|
 |-|-|-|
-| `800350A0` | MIPS | `4A008210` (`beq a0,v0,800344D4`). Part of the "spend item" subroutine, skips the whole thing if the **Target Item** is `D` ("Dum Dum Rounds", ammo type cut from the game). Patching the `82` byte to `84` will instead compare the **Target Item** to itself, thus always skipping the rest of the function and preventing item expenditure. Does not seem to apply to gun ammo. |
+| `800350A0` | MIPS | `4A008210` (`beq a0,v0,800351CC`). Part of the "spend item" subroutine, skips the whole thing if the **Target Item** is `D` ("Dum Dum Rounds", ammo type cut from the game). Patching the `82` byte to `84` will instead compare the **Target Item** to itself, thus always skipping the rest of the function and preventing item expenditure. Does not seem to apply to gun ammo. |
 | `800C8784`-`800C879B` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
