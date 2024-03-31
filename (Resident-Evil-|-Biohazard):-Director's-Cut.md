@@ -198,7 +198,6 @@ D10CF844 0000 ; If [nothing]
 
 Highlight an item in the inventory and press `[L1]`/`[R1]` to -1/+1 its amount (ammo in weapons, ink ribbon uses, etc.).
 
-* Setting a gun's ammo to 255 will make it infinite
 * 255 + 1 will loop back to 0.
 
 **DuckStation**:
@@ -214,4 +213,37 @@ D00CF848 00000004 ; If [L1] (once per press)
 00000000 0000FFFF ;
 ```
 
+</details>
+
+
+<details>
+<summary>Change item in box</summary>
+
+Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to change the item.
+
+* The item image will stay the same, scroll up/down to update.
+
+**DuckStation**:
+
+```
+D00CF84C 00000000 ; If [nothing]
+E00B697C 000000FF ; And selection moved
+300B697C 00000000 ; Move selection
+C40C8457 00000003 ; And in box
+C30B7FF4 00000001 ; And first item selected
+C30B697C 000000FF ; If selection not moved
+D00CF84C 00000002 ; If [R2]
+200C8724 00000001 ; Increment type
+D00CF84C 00000002 ; If [R2]
+300B697C 000000FF ; Move selection
+D00CF84C 00000001 ; If [L2]
+210C8724 00000001 ; Decrement type
+D00CF84C 00000001 ; If [L2]
+300B697C 000000FF ; Move selection
+00000000 0000FFFF ;
+E00C8724 000000FF ; If below zero
+300C8724 0000004B ; Set to max
+E30C8724 0000004B ; If out of bounds
+300C8724 00000000 ; Set to 0
+```
 </details>
