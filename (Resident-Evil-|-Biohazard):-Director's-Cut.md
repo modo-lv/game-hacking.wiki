@@ -196,6 +196,9 @@ D10CF844 0000 ; If [nothing]
 
 Highlight an item in the inventory and press `[L1]`/`[R1]` to -1/+1 its amount (ammo in weapons, ink ribbon uses, etc.).
 
+* Setting a gun's ammo to 255 will make it infinite
+* 255 + 1 will loop back to 0.
+
 **DuckStation**:
 ```
 C40C845B 00000000 ; If in inventory
