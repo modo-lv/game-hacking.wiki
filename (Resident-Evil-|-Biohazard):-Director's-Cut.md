@@ -63,50 +63,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 # GameShark codes
 
 <details>
-<summary>Change Bazooka ammo</summary>
-
-Select Bazooka in player's inventory and press `[Select]` to change the ammo inside it to Explosive Rounds.
-
-```
-C40C845B 00000000 // If in inventory
-D7000000 00000100 // And [Select] pressed
-C40B7FEB 00000006 // And inventory selected item code is between 7...
-C30B7FEB 0000000A // ...and 9
-51010000 000B7FF3 // Write inventory selection index to register 00
-51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
-51020000 00000007 // Set the item code at the address to Explosive Bazooka.
-00000000 0000FFFF
-```
-
-Select Bazooka in player's inventory and press `[L3]` to change the ammo inside it to Acid Rounds.
-
-```
-C40C845B 00000000 // If in inventory
-D7000000 00000200 // And [L3] pressed
-C40B7FEB 00000006 // And inventory selected item code is between 7...
-C30B7FEB 0000000A // ...and 9
-51010000 000B7FF3 // Write inventory selection index to register 00
-51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
-51020000 00000008 // Set the item code at the address to Acid Bazooka.
-00000000 0000FFFF
-```
-
-Select Bazooka in player's inventory and press `[R3]` to change the ammo inside it to Flame Rounds.
-
-```
-C40C845B 00000000 // If in inventory
-D7000000 00000400 // And [R3] pressed
-C40B7FEB 00000006 // And inventory selected item code is between 7...
-C30B7FEB 0000000A // ...and 9
-51010000 000B7FF3 // Write inventory selection index to register 00
-51830000 000C877C // Add inventory start address (-8) to it so that it becomes the exact address of selected item
-51020000 00000009 // Set the item code at the address to Flame Bazooka.
-00000000 0000FFFF
-```
-</details>
-
-<details>
-<summary>Item chest anywhere</summary>
+<summary>Item box anywhere</summary>
 
 Press `[L1]+[Triangle]` to access the item chest in any room or other location.
 
