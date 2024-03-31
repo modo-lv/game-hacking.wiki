@@ -23,6 +23,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800BA008` | Int | `800C8784`: Address of the first inventory item slot. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Byte | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
+| `800B7FF4` | Byte | Item box selected slot offset (`00`-`2F`). |
 | `800B82F8` | Byte | Controller connected (`0`) or not (`FF`). |
 | `800B82FA` | BShort | Inverse buttons inputs ("max joker command"). |
 | `800B82F9` | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
