@@ -224,7 +224,7 @@ D00CF848 00000004 ; If [L1] (once per press)
 <details>
 <summary>Change item in box</summary>
 
-Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to change the item.
+Open item chest, select the first slot above the yellow line and press `[L2]`/`[R2]` to change the item in it.
 
 * IMPORTANT! This only changes the item, without affecting the amount/ammo/uses that each item can have. Use an amount modification cheat to fix this as needed.
 
