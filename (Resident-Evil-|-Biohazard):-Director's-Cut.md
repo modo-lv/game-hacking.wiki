@@ -221,6 +221,7 @@ D00CF848 00000004 ; If [L1] (once per press)
 
 Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to change the item.
 
+* IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
 * The item image will stay the same, scroll up/down to update.
 
 **DuckStation**:
