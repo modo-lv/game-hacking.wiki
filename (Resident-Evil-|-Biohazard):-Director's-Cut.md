@@ -34,7 +34,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800B82F8` | Byte | Controller connected (`0`) or not (`FF`). |
 | `800B82FA` | BShort | Inverse buttons inputs ("max joker command"). |
 | `800B82F9` | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
-| `800C3004` | BInt | Game mode & some loading flags. <br /> `10000`: "Advanced" /w double ammo <br /> `20000`: "Advanced" <br /> `40000`: "Training" <br /> `10000000`: Demo (autoplay in the main menu) <br /> `20000000`: Normal game ("Standard" mode by default, modified by respective flags).  |
+| `800C3004` | BInt | Game mode & some loading flags. <br /> `00010000`: "Advanced" /w double ammo <br /> `00020000`: "Advanced" <br /> `00040000`: "Training" <br /> `10000000`: Demo (autoplay in the main menu) <br /> `20000000`: Normal game ("Standard" mode by default, modified by respective flags).  |
 | `800C51AC` | Byte | Current health. |
 | `800C5299` | Byte | Maximum health Training/Standard/Advanced: <br /> `B4`/`8C`/`64`: Chris <br /> `96`/`60`/`46`: Jill <br /> `8C`/`58`/`40`: Rebecca. |
 | `800C8456` | Byte | Player's interaction with a typewriter. Doesn't check for ribbons in inventory at any point, game freezes when trying to save if there aren't any.<br />`0`: No interaction (default)<br />`1`: Display message<br />`2`: Wait for player to respond yes/no.<br />`3`: Open the save screen (unless player answered "no")<br />`4`: Save complete/canceled, returning to game.<br />Setting it to any of the `1`-`3` values will trigger that event and continue through the rest. |
