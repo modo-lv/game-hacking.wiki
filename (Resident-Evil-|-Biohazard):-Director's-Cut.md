@@ -1,41 +1,47 @@
 # Memory addresses
 
-`MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
+## Code
 
-|NTSC-U|NTSC-J|Type|Description|
-|-|-|-|-|
-| `80012444` | | MIPS | `23104300` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health subtract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
-| `8001246C` | | MIPS | Same as `80012444`, but for Advanced mode. |
-| `80012484` | | MIPS | Same as `80012444`, but for Standard mode. |
-| `800189E4` | | MIPS | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
-| `800189E8` | | MIPS | `2F000224` (`_li v0,0x2F`). Part of the save menu routine, sets the **Target Item** to `2F` (Ink Ribbon), to be "spent" on save. Patching to `00` does avoid ribbon loss, however it will make the game look for the `00` byte in player's inventory and beyond (the limit for the search is set to 256 item slots in a row, and loops around if the item isn't found), and modify the byte and the one after it (which is where the amount of the item would be stored). This could potentially corrupt memory, so it's safer to modify `800189E4` instruction instead. |
-| `800343B4` | | MIPS | `47008210` (`beq a0,v0,800344D4`). Part of the "spend item" subroutine, skips the whole thing if the **Target Item** is `D` ("Dum Dum Rounds", ammo type cut from the game). Patching the `82` byte to `84` will instead compare the **Target Item** to itself, thus always skipping the rest of the function and preventing item expenditure. Does not seem to apply to gun ammo. |
-| `80038664` | | MIPS | `09 00 40 04` (`bltz v0,8003868c`). Part of the typewriter activation subroutine, jumps to the rejection message if player has no ribbons. Patching `09`->`01` changes the target address to success, always showing the "use Ink Ribbon?" prompt and allowing access to save menu. The actual act of saving will lead to to a freeze (unless other modifications are made to prevent it), because the game will try to look for the ink ribbon forever (there's an infinite loop bug with the item finding code). |
-| `8003F574` | `80040654` | MIPS | `FFFF4224` (`addiu v0,v0,-1`). Part of the "fire weapon" subroutine, changes the ammo amount when a gun is fired. Patching `FFFF`->`0000` changes the `-1` to `0`, giving all guns infinite ammo (except flamethrower, which is processed by some other subroutine).
-| `8008BEFA` | | Byte | Amount of damage that a 
-| `80090518` | | Address | `8003B040`. Address of a routine that gets called every frame. Replacing the address will call that routine instead. |
-| `800BA008` | | Int | `800C8784`: Address of the first inventory item slot. |
-| `800B7FEB` | | Byte | Item code of the item currently selected in the inventory. |
-| `800B7FF3` | | Byte | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
-| `800B82F8` | | Byte | Controller connected (`0`) or not (`FF`). |
-| `800B82FA` | | BShort | Inverse buttons inputs ("max joker command"). |
-| `800B82F9` | | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
-| `800C51AC` | | Byte | Current health. |
-| `800c5299` | | Byte | Maximum health Training/Standard/Advanced: <br /> `B4`/`8C`/`64`: Chris <br /> `96`/`60`/`46`: Jill <br /> `8C`/`58`/`40`: Rebecca. |
-| `800C8456` | | Byte | Player's interaction with a typewriter. Doesn't check for ribbons in inventory at any point, game freezes when trying to save if there aren't any.<br />`0`: No interaction (default)<br />`1`: Display message<br />`2`: Wait for player to respond yes/no.<br />`3`: Open the save screen (unless player answered "no")<br />`4`: Save complete/canceled, returning to game.<br />Setting it to any of the `1`-`3` values will trigger that event and continue through the rest. |
-| `800C8457` | | Byte | Player's interaction with an item box.<br />`0`: No interaction (default). <br /> `1`: Interaction triggered. <br /> `2`: Box lid opening. <br /> `3`: Box screen opening. <br /> `4`: Inside box inventory screen. <br /> Setting it to `1`-`3` will trigger the process and progress through the states ending with `4`. Setting it to `4` directly does nothing (game clears it back to `0`). |
-| `800C845B` | | Byte | Player's inventory screen. <br /> `0`: Closed <br /> `1`: Open (triggers opening). |
-| `800C8666` | | Byte | **Target Item**. Internal storage for an item type that the game is looking for in the player's inventory. <ul><li> Gets set to Ink Ribbon when player has clicked on a save slot in the save screen and the writing to memory card is about to start. </li></ul> |
-| `800C8667` | | Byte | Total number of items (non-empty slots) in the player inventory. |
-| `800C8680` | `800C8680` | BShort | Player action input (buttons depend on mapping): <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0100`: Raise weapon <br /> `0200`: Dash <br /> `0400`: Spin item clockwise <br /> `0800`: Spin item counter-clocwise <br /> `1000`: Zoom item in <br /> `2000`: Zoom item out <br /> `4000`: Confirm <br /> `8000`: Cancel |
-| `000C8682` | `000C8682` | BShort | Once-per-press version of `800C8680` that disappears after a frame, effectively registering single presses but not continuous holding. |
-| `800C8669` | | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
-| `800C868B` | | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
+Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
+
+|NTSC-U|NTSC-J|Description|
+|-|-|-|
+| `80012444` | | `23104300` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health subtract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
+| `8001246C` | | Same as `80012444`, but for Advanced mode. |
+| `80012484` | | Same as `80012444`, but for Standard mode. |
+| `800189E4` | | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
+| `800189E8` | | `2F000224` (`_li v0,0x2F`). Part of the save menu routine, sets the **Target Item** to `2F` (Ink Ribbon), to be "spent" on save. Patching to `00` does avoid ribbon loss, however it will make the game look for the `00` byte in player's inventory and beyond (the limit for the search is set to 256 item slots in a row, and loops around if the item isn't found), and modify the byte and the one after it (which is where the amount of the item would be stored). This could potentially corrupt memory, so it's safer to modify `800189E4` instruction instead. |
+| `800343B4` | | `47008210` (`beq a0,v0,800344D4`). Part of the "spend item" subroutine, skips the whole thing if the **Target Item** is `D` ("Dum Dum Rounds", ammo type cut from the game). Patching the `82` byte to `84` will instead compare the **Target Item** to itself, thus always skipping the rest of the function and preventing item expenditure. Does not seem to apply to gun ammo. |
+| `80038664` | | `09 00 40 04` (`bltz v0,8003868c`). Part of the typewriter activation subroutine, jumps to the rejection message if player has no ribbons. Patching `09`->`01` changes the target address to success, always showing the "use Ink Ribbon?" prompt and allowing access to save menu. The actual act of saving will lead to to a freeze (unless other modifications are made to prevent it), because the game will try to look for the ink ribbon forever (there's an infinite loop bug with the item finding code). |
+| `8003F574` | `80040654` | `FFFF4224` (`addiu v0,v0,-1`). Part of the "fire weapon" subroutine, changes the ammo amount when a gun is fired. Patching `FFFF`->`0000` changes the `-1` to `0`, giving all guns infinite ammo (except flamethrower, which is processed by some other subroutine).
+
+## Data
+
+| Address | Type | Description |
+|-|-|-|
+| `80090518` | Address | `8003B040`. Address of a routine that gets called every frame. Replacing the address will call that routine instead. |
+| `800BA008` | Int | `800C8784`: Address of the first inventory item slot. |
+| `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
+| `800B7FF3` | Byte | Player's inventory focus.<br />`0x00`: Map <br />`0x02`: File <br />`0x04`: Radio <br />`0x06`: Exit <br /> `0x08`-`0x16`: Item slots 1-8, increasing by 2. |
+| `800B82F8` | Byte | Controller connected (`0`) or not (`FF`). |
+| `800B82FA` | BShort | Inverse buttons inputs ("max joker command"). |
+| `800B82F9` | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
+| `800C51AC` | Byte | Current health. |
+| `800c5299` | Byte | Maximum health Training/Standard/Advanced: <br /> `B4`/`8C`/`64`: Chris <br /> `96`/`60`/`46`: Jill <br /> `8C`/`58`/`40`: Rebecca. |
+| `800C8456` | Byte | Player's interaction with a typewriter. Doesn't check for ribbons in inventory at any point, game freezes when trying to save if there aren't any.<br />`0`: No interaction (default)<br />`1`: Display message<br />`2`: Wait for player to respond yes/no.<br />`3`: Open the save screen (unless player answered "no")<br />`4`: Save complete/canceled, returning to game.<br />Setting it to any of the `1`-`3` values will trigger that event and continue through the rest. |
+| `800C8457` | Byte | Player's interaction with an item box.<br />`0`: No interaction (default). <br /> `1`: Interaction triggered. <br /> `2`: Box lid opening. <br /> `3`: Box screen opening. <br /> `4`: Inside box inventory screen. <br /> Setting it to `1`-`3` will trigger the process and progress through the states ending with `4`. Setting it to `4` directly does nothing (game clears it back to `0`). |
+| `800C845B` | Byte | Player's inventory screen. <br /> `0`: Closed <br /> `1`: Open (triggers opening). |
+| `800C8666` | Byte | **Target Item**. Internal storage for an item type that the game is looking for in the player's inventory. <ul><li> Gets set to Ink Ribbon when player has clicked on a save slot in the save screen and the writing to memory card is about to start. </li></ul> |
+| `800C8667` | Byte | Total number of items (non-empty slots) in the player inventory. |
+| `800C8680` | BShort | Player action input (buttons depend on mapping): <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0100`: Raise weapon <br /> `0200`: Dash <br /> `0400`: Spin item clockwise <br /> `0800`: Spin item counter-clocwise <br /> `1000`: Zoom item in <br /> `2000`: Zoom item out <br /> `4000`: Confirm <br /> `8000`: Cancel |
+| `000C8682` | BShort | Once-per-press version of `800C8680` that disappears after a frame, effectively registering single presses but not continuous holding. |
+| `800C8669` | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
+| `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
 | `800C8784`-`800C879B` | | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
-| `800CF844` | | BShort | Button inputs. Seems to be a cache for non-inverse inputs calculated from the inverse (`800B82FA`). |
-| `800CF848` | | BShort | Once-per-press version of `800CF844` that disappears after a frame, effectively registering single presses but not continuous holding. |
-| `800CF84C` | | BShort | Button inputs. |
-| `800CF850` | | BShort | Once-per-press button inputs, same as `000C8682`. |
+| `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs calculated from the inverse (`800B82FA`). |
+| `800CF848` | BShort | Once-per-press version of `800CF844` that disappears after a frame, effectively registering single presses but not continuous holding. |
+| `800CF84C` | BShort | Button inputs. |
+| `800CF850` | BShort | Once-per-press button inputs, same as `000C8682`. |
 
 # Item types
 * `02`: Beretta
