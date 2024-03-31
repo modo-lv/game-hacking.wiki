@@ -2,7 +2,7 @@
 
 `MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
-|NTSC-U|NTSC-J|Description|
+|NTSC-U|NTSC-J|Type|Description|
 |-|-|-|-|
 | `80012444` | | MIPS | `23104300` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health subtract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
 | `8001246C` | | MIPS | Same as `80012444`, but for Advanced mode. |
