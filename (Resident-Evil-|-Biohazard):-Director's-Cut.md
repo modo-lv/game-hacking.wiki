@@ -168,6 +168,11 @@ D10CF844 0048 ; And not [R1]+[X]
 ```
 
 **NTSC-J**:
+DuckStation:
+```
+A7040654 FFFF0000 ; Disable ammo spending, restore when cheat is off
+```
+Universal:
 ```
 D00CF844 0008 ; If [R1]
 80040654 0000 ; Disable ammo spending
