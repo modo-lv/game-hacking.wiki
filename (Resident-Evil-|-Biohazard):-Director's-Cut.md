@@ -173,8 +173,7 @@ D00CF844 0008 ; If [R1]
 80040654 0000 ; Disable ammo spending
 D00CF844 0088 ; If [R1]+[Square]
 80040654 0000 ; Disable ammo spending
-D10CF844 0008 ; If not [R1]
-D10CF844 0088 ; And not [R1]+[Square]
+D10CF844 0000 ; If [nothing]
 80040654 FFFF ; (Re)set ammo spending to normal
 ```
 </details>
