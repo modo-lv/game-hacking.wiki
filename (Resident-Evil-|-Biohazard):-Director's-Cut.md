@@ -37,7 +37,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `000C8682` | BShort | Once-per-press version of `800C8680` that disappears after a frame, effectively registering single presses but not continuous holding. |
 | `800C8669` | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
 | `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
-| `800C8784`-`800C879B` | | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
+| `800C8784`-`800C879B` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
 | `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs calculated from the inverse (`800B82FA`). |
 | `800CF848` | BShort | Once-per-press version of `800CF844` that disappears after a frame, effectively registering single presses but not continuous holding. |
 | `800CF84C` | BShort | Button inputs. |
