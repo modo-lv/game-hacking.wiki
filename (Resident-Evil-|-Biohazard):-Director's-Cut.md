@@ -194,7 +194,7 @@ D10CF844 0000 ; If [nothing]
 <details>
 <summary>Change item amount</summary>
 
-Highlight an item in the inventory and press [L1]/[R1] to -1/+1 its amount (ammo in weapons, ink ribbon uses, etc.).
+Highlight an item in the inventory and press `[L1]`/`[R1]` to -1/+1 its amount (ammo in weapons, ink ribbon uses, etc.).
 
 **DuckStation**:
 ```
