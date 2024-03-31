@@ -11,6 +11,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `80012484` | | Same as `80012444`, but for Standard mode. |
 | `800189E4` | | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
 | `800189E8` | | `2F000224` (`_li v0,0x2F`). Part of the save menu routine, sets the **Target Item** to `2F` (Ink Ribbon), to be "spent" on save. Patching to `00` does avoid ribbon loss, however it will make the game look for the `00` byte in player's inventory and beyond (the limit for the search is set to 256 item slots in a row, and loops around if the item isn't found), and modify the byte and the one after it (which is where the amount of the item would be stored). This could potentially corrupt memory, so it's safer to modify `800189E4` instruction instead. |
+| `80018A8C` | | `01004224` (`addiu v0,v0,1`) | Part of the save menu routine, increases the save number after saving the game (game starts with save count 1 and increases it after saving, not before). |
 | `8002D588` | `8002E1F8` | `00508230` (`andi v0,a0,5000`). Button inputs (up/down) checked to determine whether to scroll the item list in the box. |
 | `8002D5B4` | `8002E220` | Same as `8002D588`, secondary check. |
 | `8002D66C` | `8002E30C` | `EC7F31A0` (`sl s1,0x7FEC(at)`) Sets the direction/distance for the next scroll. `1` when going to scroll down, `FF` when up. |
@@ -25,7 +26,6 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 |-|-|-|
 | `80090518` | Address | `8003B040`. Address of a routine that gets called every frame (while not in subscreens). Replacing the address will call that routine instead. |
 | `800BA008` | Address | Address of the first inventory item slot. `800C8784` for Chris & Jill, `800C8794` for Rebecca. |
-| `800C8724`-`800C8782` | (Byte+Byte)[2F] | Item box slots: type + amount. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `U`:`800B7FF3` `J`:`800B8713` | Byte | Player's inventory focus.<br />`00`: Map <br />`02`: File <br />`04`: Radio <br />`06`: Exit <br /> `08`-`18`: Item slots 1-8, increasing by 2. |
 | `U`:`800B7FF0` `J`:`800B8710` | Byte | When an item is activated, indicates what submenu is focused: <br /> `00`: None, item not activated <br /> `01`: Inventory submenu ("Use/Equip", "Check", "Combine") <br /> `02`: Box inventory (when box open). |
@@ -44,6 +44,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `000C8682` | BShort | Once-per-press version of `800C8680` that disappears after a frame, effectively registering single presses but not continuous holding. |
 | `800C8669` | Byte | Which character is being played as. <br /> `0`: Chris (mansion & helipad roof) <br/> `1`: Jill (mansion & helipad roof) <br /> `3`: Rebecca <br /> `4`: Chris (underground) <br /> `5`: Jill (underground) <br /> Switching characters takes effect after loading (going through a door), and can be glitchy, especially switching to Rebecca. |
 | `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
+| `800C8724`-`800C8782` | (Byte+Byte)[2F] | Item box slots: type + amount. |
 | `800C8784`-`800C879B` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
 | `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs calculated from the inverse (`800B82FA`). |
 | `800CF848` | BShort | Once-per-press version of `800CF844` that disappears after a frame, effectively registering single presses but not continuous holding. |
