@@ -190,3 +190,23 @@ D10CF844 0000 ; If [nothing]
 80040654 FFFF ; (Re)set ammo spending to normal
 ```
 </details>
+
+<details>
+<summary>Change item amount</summary>
+
+Highlight an item in the inventory and press [L1]/[R1] to -1/+1 its amount (ammo in weapons, ink ribbon uses, etc.).
+
+**DuckStation**:
+```
+C40C845B 00000000 ; If in inventory
+51010000 000B7FF3 ; Store selection index in $00
+51830000 000C877D ; Add inventory start address + 1 (- 8) to $00 so it becomes the exact address of selected item amount
+51060001 00000000 ; Store the current item amount in $01
+D00CF848 00000008 ; If [R1] pressed
+51040100 00000001 ; Write $01+1 to $00
+D00CF848 00000004 ; If [L1] pressed
+51040100 000000FF ; Write $01-1 to $00
+00000000 0000FFFF ;
+```
+
+</details>
