@@ -116,6 +116,24 @@ D00C8680 0A00 ; If [Item left turn]+[Dash] ([L1]+[Square] by default)
 ```
 </details>
 
+<details>
+<summary>Freeze save total</summary>
+
+Total number of saves does not increase when saving the game.
+
+```
+E00C8456 0003 ; If save menu opening
+E00B697C 0000 ; And demo char byte is 0
+E30C8688 0001 ; And have saved previously
+210C8688 0001 ; Decrement save count
+E00C8456 0003 ; If save menu opening
+300B697C 0001 ; Set demo char byte to 1
+E00C8456 0004 ; If save menu closing
+300B697C 0000 ; Set demo char byte to 0
+```
+
+</details>
+
 
 <details>
 <summary>Infinite health</summary>
