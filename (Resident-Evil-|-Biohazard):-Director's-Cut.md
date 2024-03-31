@@ -203,9 +203,9 @@ C40C845B 00000000 ; If in inventory
 51830000 000C877D ; Add inventory start address + 1 (- 8) to $00 so it becomes the exact address of selected item amount
 51060001 00000000 ; Store the current item amount in $01
 D00CF848 00000008 ; If [R1] (once per press)
-51040100 00000001 ; Write $01+1 to $00
+51040100 00000001 ; Write $01+1 to ($00)
 D00CF848 00000004 ; If [L1] (once per press)
-51040100 000000FF ; Write $01-1 to $00
+51040100 000000FF ; Write $01-1 to ($00)
 00000000 0000FFFF ;
 ```
 
