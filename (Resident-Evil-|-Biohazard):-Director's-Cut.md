@@ -228,8 +228,9 @@ Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to chan
 
 * IMPORTANT! This only changes the item, without affecting the amount/ammo/uses that each item can have. Use an amount modification cheat to fix this as needed.
 
-**DuckStation**:
+**DuckStation**
 
+`NTSC-U`:
 ```
 C40C8457 00000003 ; If in box
 C40B7FF0 00000001 ; And focus on box items
@@ -255,6 +256,35 @@ C00CF84C 00000000 ; When buttons released
 E00B7FF0 00000001 ; If focus in inventory
 E00B7FF4 0000002F ; And last item selected
 300B7FF4 00000000 ; Select first item (require scrolling up next time, to trigger image updates)
+00000000 0000FFFF
+```
+
+`NTSC-J`:
+```
+C40C8457 00000003 ; If in box
+C40B8710 00000001 ; And focus on box items
+C40B8714 0000002E ; And last slot selected
+D00CF848 00000002 ; If [R2] (once per press)
+200C8782 00000001 ; Increment type
+D00CF848 00000001 ; If [L2] (once per press)
+210C8782 00000001 ; Decrement type
+E00C8782 000000FF ; If below zero
+300C8782 0000004B ; Set to max
+E30C8782 0000004B ; If out of bounds
+300C8782 00000000 ; Set to 0
+A702E1F8 50005003 ; Scroll down on L2/R2
+A702E220 50005003 ; Scroll down on L2/R2
+A702E30E A031A020 ; Set the visual scroll distance to nothing
+A702E310 00010000 ; Prevent scroll movement
+00000000 0000FFFF
+C00CF84C 00000000 ; When buttons released
+3202E1F8 00000003 ; Revert scrolling on L2/R2
+3202E220 00000003 ; Revert scrolling on L2/R2
+3002E30E 00000031 ; Reset the visual scroll distance to normal
+3002E310 00000001 ; Restore scroll movement
+E00B8710 00000001 ; If focus in inventory
+E00B8714 0000002F ; And last box item selected
+300B8714 00000000 ; Select first box item (require scrolling up next time, to trigger image updates)
 00000000 0000FFFF
 ```
 </details>
