@@ -21,7 +21,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 |-|-|-|
 | `80090518` | Address | `8003B040`. Address of a routine that gets called every frame (while not in subscreens). Replacing the address will call that routine instead. |
 | `800BA008` | Address | Address of the first inventory item slot. `800C8784` for Chris & Jill, `800C8794` for Rebecca. |
-| `800C8724`-`800C8753` | (Byte+Byte)[47] | Item box slots: type + amount. |
+| `800C8724`-`800C8782` | (Byte+Byte)[2F] | Item box slots: type + amount. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Byte | Player's inventory focus.<br />`00`: Map <br />`02`: File <br />`04`: Radio <br />`06`: Exit <br /> `08`-`18`: Item slots 1-8, increasing by 2. |
 | `800B7FF4` | Byte | Selected item sub-selection offset. `00-02` for normal inventory, `00-2F` for item box. |
@@ -221,21 +221,35 @@ D00CF848 00000004 ; If [L1] (once per press)
 
 Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to change the item.
 
-* IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
-* The item image will stay the same, scroll up/down to update.
+* IMPORTANT! This only changes the item, without affecting the amount/ammo/uses that each item can have. Use an amount modification cheat to fix this as needed.
+
+**DuckStation**:
 
 ```
-E00C8457 0004 ; If in box
-E00B7FF4 0000 ; And first item selected
-D00CF848 0002 ; If [R2] (once per press)
-200C8724 0001 ; Increment type
-E00C8457 0004 ; If in box
-E00B7FF4 0000 ; And first item selected
-D00CF848 0001 ; If [L2] (once per press)
-210C8724 0001 ; Decrement type
-E00C8724 00FF ; If below zero
-300C8724 004B ; Set to max
-E30C8724 004B ; If out of bounds
-300C8724 0000 ; Set to 0
+C40C8457 00000003 ; If in box
+C40B7FF0 00000001 ; And focus on box items
+C40B7FF4 0000002E ; And last item selected
+D00CF848 00000002 ; If [R2] (once per press)
+200C8782 00000001 ; Increment type
+D00CF848 00000001 ; If [L2] (once per press)
+210C8782 00000001 ; Decrement type
+E00C8782 000000FF ; If below zero
+300C8782 0000004B ; Set to max
+E30C8782 0000004B ; If out of bounds
+300C8782 00000000 ; Set to 0
+A702D588 50005003 ; Scroll down on L2/R2
+A702D5B4 50005003 ; Scroll down on L2/R2
+A702D66E A031A020 ; Set the visual scroll distance to nothing
+A702D670 00010000 ; Prevent scroll movement
+00000000 0000FFFF
+C00CF84C 00000000 ; When buttons released
+3202D588 00000003 ; Revert scrolling on L2/R2
+3202D5B4 00000003 ; Revert scrolling on L2/R2
+3002D66E 00000031 ; Reset the visual scroll distance to normal
+3002D670 00000001 ; Restore scroll movement
+E00B7FF0 00000001 ; If focus in inventory
+E00B7FF4 0000002F ; And last item selected
+300B7FF4 00000000 ; Select first item (require scrolling up next time, to trigger image updates)
+00000000 0000FFFF
 ```
 </details>
