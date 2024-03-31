@@ -29,7 +29,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `U`:`800B7FF3` `J`:`800B8713` | Byte | Player's inventory focus.<br />`00`: Map <br />`02`: File <br />`04`: Radio <br />`06`: Exit <br /> `08`-`18`: Item slots 1-8, increasing by 2. |
 | `U`:`800B7FF0` `J`:`800B8710` | Byte | When an item is activated, indicates what submenu is focused: <br /> `00`: None, item not activated <br /> `01`: Inventory submenu ("Use/Equip", "Check", "Combine") <br /> `02`: Box inventory (when box open). |
-| `800B7FF4` | Byte | Selected item sub-selection offset. `00-02` for normal inventory, `00-2F` for item box. |
+| `U`:`800B7FF4` `J`:`800B8714` | Byte | Selected item sub-selection offset. `00-02` for normal inventory, `00-2F` for item box. |
 | `800B82F8` | Byte | Controller connected (`0`) or not (`FF`). |
 | `800B82FA` | BShort | Inverse buttons inputs ("max joker command"). |
 | `800B82F9` | Byte | Controller type. <br /> `41`: Gamepad (digital) <br /> `73`: Analog (DualShock) <br /> `53`: Analog joystick <br /> `23`: NeGcon <br /> `63`: GunCon <br /> `12`: PlayStation mouse |
