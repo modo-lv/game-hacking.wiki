@@ -20,7 +20,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | Address | Type | Description |
 |-|-|-|
 | `80090518` | Address | `8003B040`. Address of a routine that gets called every frame (while not in subscreens). Replacing the address will call that routine instead. |
-| `800BA008` | Int | `800C8784`: Address of the first inventory item slot. |
+| `800BA008` | Int | Address of the first inventory item slot. `800C8784` for Chris & Jill, `800C8794` for Rebecca. |
 | `800B7FEB` | Byte | Item code of the item currently selected in the inventory. |
 | `800B7FF3` | Byte | Player's inventory focus.<br />`00`: Map <br />`02`: File <br />`04`: Radio <br />`06`: Exit <br /> `08`-`18`: Item slots 1-8, increasing by 2. |
 | `800B7FF4` | Byte | Selected item sub-selection offset. `00-02` for normal inventory, `00-2F` for item box. |
