@@ -11,7 +11,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `80012484` | | Same as `80012444`, but for Standard mode. |
 | `800189E4` | | `05000011` (`beq t0,zero,800189FC`). Part of the save menu routine, checks if some (currently unclear) value is `0` and if yes, skips the Ink Ribbon spending subroutine. Patching the 3rd byte `00`->`08` compares the value to itself instead, thus never consuming a ribbon. |
 | `800189E8` | | `2F000224` (`_li v0,0x2F`). Part of the save menu routine, sets the **Target Item** to `2F` (Ink Ribbon), to be "spent" on save. Patching to `00` does avoid ribbon loss, however it will make the game look for the `00` byte in player's inventory and beyond (the limit for the search is set to 256 item slots in a row, and loops around if the item isn't found), and modify the byte and the one after it (which is where the amount of the item would be stored). This could potentially corrupt memory, so it's safer to modify `800189E4` instruction instead. |
-| `80018A8C` | | `01004224` (`addiu v0,v0,1`) Part of the save menu routine, increases the save number before saving the game. |
+| `80018A8C` | | `01004224` (`addiu v0,v0,1`) Part of the save menu routine, increases the save number after saving the game. |
 | `8002D588` | `8002E1F8` | `00508230` (`andi v0,a0,5000`). Button inputs (up/down) checked to determine whether to scroll the item list in the box. |
 | `8002D5B4` | `8002E220` | Same as `8002D588`, secondary check. |
 | `8002D66C` | `8002E30C` | `EC7F31A0` (`sl s1,0x7FEC(at)`) Sets the direction/distance for the next scroll. `1` when going to scroll down, `FF` when up. |
