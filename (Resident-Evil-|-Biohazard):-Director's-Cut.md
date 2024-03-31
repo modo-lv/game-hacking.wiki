@@ -225,17 +225,17 @@ Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to chan
 * The item image will stay the same, scroll up/down to update.
 
 ```
-E00C8457 00000004 ; If in box
-E00B7FF4 00000000 ; And first item selected
-D00CF848 00000002 ; If [R2] (once per press)
-200C8724 00000001 ; Increment type
-E00C8457 00000004 ; If in box
-E00B7FF4 00000000 ; And first item selected
-D00CF848 00000001 ; If [L2] (once per press)
-210C8724 00000001 ; Decrement type
-E00C8724 000000FF ; If below zero
-300C8724 0000004B ; Set to max
-E30C8724 0000004B ; If out of bounds
-300C8724 00000000 ; Set to 0
+E00C8457 0004 ; If in box
+E00B7FF4 0000 ; And first item selected
+D00CF848 0002 ; If [R2] (once per press)
+200C8724 0001 ; Increment type
+E00C8457 0004 ; If in box
+E00B7FF4 0000 ; And first item selected
+D00CF848 0001 ; If [L2] (once per press)
+210C8724 0001 ; Decrement type
+E00C8724 00FF ; If below zero
+300C8724 004B ; Set to max
+E30C8724 004B ; If out of bounds
+300C8724 0000 ; Set to 0
 ```
 </details>
