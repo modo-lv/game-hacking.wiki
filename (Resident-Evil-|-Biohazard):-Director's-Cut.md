@@ -224,24 +224,15 @@ Open item chest, select the first (default) slot and press `[L2]`/`[R2]` to chan
 * IMPORTANT! This only changes the item, without affecting the amount/ammo/number of uses that each item can have. Use an amount modification cheat to fix this as needed.
 * The item image will stay the same, scroll up/down to update.
 
-**DuckStation**:
-
 ```
-D00CF84C 00000000 ; If [nothing]
-E00B697C 000000FF ; And selection moved
-300B697C 00000000 ; Move selection
-C40C8457 00000003 ; And in box
-C30B7FF4 00000001 ; And first item selected
-C30B697C 000000FF ; If selection not moved
-D00CF84C 00000002 ; If [R2]
+E00C8457 00000004 ; If in box
+E00B7FF4 00000000 ; And first item selected
+D00CF848 00000002 ; If [R2] (once per press)
 200C8724 00000001 ; Increment type
-D00CF84C 00000002 ; If [R2]
-300B697C 000000FF ; Move selection
-D00CF84C 00000001 ; If [L2]
+E00C8457 00000004 ; If in box
+E00B7FF4 00000000 ; And first item selected
+D00CF848 00000001 ; If [L2] (once per press)
 210C8724 00000001 ; Decrement type
-D00CF84C 00000001 ; If [L2]
-300B697C 000000FF ; Move selection
-00000000 0000FFFF ;
 E00C8724 000000FF ; If below zero
 300C8724 0000004B ; Set to max
 E30C8724 0000004B ; If out of bounds
