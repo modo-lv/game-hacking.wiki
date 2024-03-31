@@ -117,7 +117,7 @@ D00C8680 0A00 ; If [Item left turn]+[Dash] ([L1]+[Square] by default)
 </details>
 
 <details>
-<summary>Freeze save total</summary>
+<summary>Freeze save count</summary>
 
 Total number of saves does not increase when saving the game.
 
