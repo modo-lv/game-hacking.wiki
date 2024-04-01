@@ -131,7 +131,13 @@ Total number of saves does not increase when saving the game.
 
 ```
 E00C8456 0003 ; If save menu opening
+E0018A8C 0001 ; And save count increase enabled
+210C8688 0001 ; Decrement save count
+E00C8456 0003 ; If save menu opening
 30018A8C 0000 ; Disable save count increase
+E00C8456 0004 ; If save menu closing
+E0018A8C 0000 ; And save count increase disabled
+200C8688 0001 ; Increment save count
 E00C8456 0004 ; If save menu closing
 30018A8C 0001 ; Enable save count increase
 ```
