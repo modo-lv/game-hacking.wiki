@@ -64,6 +64,15 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 * `0D`: Dum Dum Rounds (cut content)
 * `2F`: Ink Ribbon
 
+# Binary overlays
+
+# Binary overlays
+
+RE loads parts of its code on the fly from the files in `PSX/PROG2`. Each file has a set address location where it needs to be placed in order to function correctly as part of the main code.
+| File | Load address | Data offset | Data length |
+|-|-|-|-|
+| `STAGE6.BIN` | `80105400` | `800` | `23800` |
+
 # GameShark codes
 
 <details>
