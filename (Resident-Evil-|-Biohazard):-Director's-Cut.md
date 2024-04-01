@@ -155,7 +155,15 @@ C20C5299 0001 // Copy max health
 <details>
 <summary>Infinite ammo (except flamethrower)</summary>
 
-**NTSC-U**:
+`NTSC-U`:
+
+**DuckStation**:
+
+```
+A703F570 FFFF0000 ; Disable ammo spending, restore when cheat is off
+```
+
+**Universal**:
 ```
 D00CF844 0008 ; If [R1]
 8003F570 0000 ; Disable ammo spending
