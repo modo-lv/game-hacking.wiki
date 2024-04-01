@@ -47,6 +47,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `000C8682` | BShort | Once-per-press version of `800C8680` that disappears after a frame, effectively registering single presses but not continuous holding. |
 | `800C8688` | Byte | Save count (starts at 1 at new game, increases after saving/loading). |
 | `800C868B` | Byte | Which scenario is being played: Chris (`0`) or Jill (`1`). |
+| `800C870C` | BByte | Replay flags <br /> `02`: Infinite Rocket Launcher unlocked <br /> `10`: Special key unlocked (must be set for the door to become unlockable) <br /> `20`: Infinite Colt Python unlocked |
 | `800C8724`-`800C8782` | (Byte+Byte)[2F] | Item box slots: type + amount. |
 | `800C8784`-`800C879B` | (Byte+Byte)* | Inventory slots of the player. Each value consists of an item type, followed by item amount (ammo for weapons, uses for keys, etc.). <br />Slots `1-6`: Chris's inventory <br /> Slots `1-8`: Jill's inventory <br /> Slots `7-12`: Rebecca's inventory. |
 | `800CF844` | BShort | Button inputs. Seems to be a cache for non-inverse inputs calculated from the inverse (`800B82FA`). |
