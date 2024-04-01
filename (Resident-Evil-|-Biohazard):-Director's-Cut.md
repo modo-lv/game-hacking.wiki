@@ -156,7 +156,7 @@ C20C5299 0001 // Copy max health
 
 
 <details>
-<summary>Infinite ammo (except flamethrower)</summary>
+<summary>Guns don't spend ammo (except flamethrower)</summary>
 
 `NTSC-U`:
 
