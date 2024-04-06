@@ -4,8 +4,9 @@
 
 Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
-|NTSC-U|NTSC-J|Description|
+|NTSC-U (RE)|NTSC-J (BH)|Description|
 |-|-|-|
+| | `80012310` | `02 00 02 24` (`li v0,2`). Part of "enemy receiving attack" subroutine, sets the enemy status to "stagger" (`2`) if its life isn't below zero. Patching `02` -> `03` changes the status to "dead", making all enemies die from a single attack. | 
 | `80012444` | | `23 10 43 00` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health subtract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
 | `8001246C` | | Same as `80012444`, but for Advanced mode. |
 | `80012484` | | Same as `80012444`, but for Standard mode. |
@@ -283,5 +284,17 @@ E00B8710 00000001 ; If focus in inventory
 E00B8714 0000002F ; And last box item selected
 300B8714 00000000 ; Select first box item (require scrolling up next time, to trigger image updates)
 00000000 0000FFFF
+```
+</details>
+
+<details>
+<summary>One-hit kills</summary>
+
+### DuckStation
+
+`NTSC-J (Biohazard)`
+
+```
+A7012310 00020003
 ```
 </details>
