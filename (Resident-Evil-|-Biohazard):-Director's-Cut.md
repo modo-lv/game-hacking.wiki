@@ -6,7 +6,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 
 |NTSC-U (R.E.)|NTSC-J (Biohazard)|Description|
 |-|-|-|
-| `800122EC` | | `02 00 40 10` (`beq v0,zero,2`) Part of "enemy receiving attack" subroutine, checks whether the attack will connect with the "candidate" enemy currently being processed (`v0 != 0`), and if not, skips setting it as the target for further damage calculations etc. Patching `40 10` -> `00 24` turns the skip into a `li zero,2` (a no-op), making the game always mark the enemy as hit, no matter where the shot actually went. |
+| `800122EC` | `800120CC` | `02 00 40 10` (`beq v0,zero,2`) Part of "enemy receiving attack" subroutine, checks whether the attack will connect with the "candidate" enemy currently being processed (`v0 != 0`), and if not, skips setting it as the target for further damage calculations etc. Patching `40 10` -> `00 24` turns the skip into a `li zero,2` (a no-op), making the game always mark the enemy as hit, no matter where the shot actually went. |
 | | `80012310` | `02 00 02 24` (`li v0,2`). Part of "enemy receiving attack" subroutine, sets the enemy status to "stagger" (`2`) if its life isn't below zero. Patching `02` -> `03` changes the status to "dead", making all enemies die from a single attack. | 
 | `80012444` | | `23 10 43 00` (`subu v0,v0,v1`). Part of received attack calculation for enemies, subtracts attack damage (`v1`) from the enemy's health (`v0`). Patching `43`->`42` makes the health subtract from itself, thus always ending up 0 and killing the enemy. This is the calculation address for Training mode. |
 | `8001246C` | | Same as `80012444`, but for Advanced mode. |
