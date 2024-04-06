@@ -299,3 +299,19 @@ E00B8714 0000002F ; And last box item selected
 A7012310 00020003
 ```
 </details>
+
+<details>
+<summary>
+
+### Hit anywhere
+</summary>
+
+Attacks always connect with enemies no matter where they are. Still need to aim up/down for prone/flying enemies.
+
+`NTSC-J (Biohazard)`
+
+**DuckStation**
+```
+A70120CE 10402400 ; Replace "only if hit" check with "always"
+```
+</details>
