@@ -1,14 +1,26 @@
-# Addresses
+# Memory addresses
 
+## Code
+
+Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 `MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
-| `0x00E3BC` | `0x00E3BC` | Int32 | 4th survivor playtime counter (millisecons) |
-| `80051B38` | | MIPS | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
-| `80051B3C` | | MIPS | `0440000A` (`bltz v0,80051b68`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Last byte (jump distance) can be patched to `00` to continue with the "ribbon found" code regardless. |
-| `80051B7C` | | MIPS | `DCFB22AC` (`sw v0,-0x424(at)`): Restores `800CFBDC` flags to what they were before typewriter rejection text was displayed. Replace with `0` (`nop`) to disable. |
-| `801C0BC4` | | MIPS | **Only when memory card binary overlay is loaded**, contains `2442FFFF` (assembly instruction `addiu v0,v0,-1`), which removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
+| `0x00E3BC` | `0x00E3BC` | 4th survivor playtime counter (millisecons) |
+| `80051B38` | | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
+| `80051B3C` | | `0440000A` (`bltz v0,80051b68`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Last byte (jump distance) can be patched to `00` to continue with the "ribbon found" code regardless. |
+| `80051B7C` | | `DCFB22AC` (`sw v0,-0x424(at)`): Restores `800CFBDC` flags to what they were before typewriter rejection text was displayed. Replace with `0` (`nop`) to disable. |
+
+### When memory card binary is loaded
+| Address (Disc 1)|Address (Disc 2)|Description|
+|-|-|-|
+| `801C0C10` | | `01 00 42 24` (`addiu v0,v0,1`). Add 1 to total save count just before writing to the memory card. Patching `01` to `00` changes the increase to 0, preventing save count increase. |
+| `801C0BC4` | | `FF FF 42 24` (`addiu v0,v0,-1`). Removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
+
+## Data
+|Address (Disc 1)|Address (Disc 2)|Type|Description|
+|-|-|-|-|
 | `0x0CE2FC` | | Int32 | Button inputs ("joker command"). |
 | `800CE30C` | | Bin32 | Action input. Similar to regular inputs ("joker command"), but registers actions mapped to buttons, not buttons themselves. <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0200`: Dash <br /> `0400`: Open inventory <br /> `0800`: Raise weapon <br /> `1000`: Confirm <br /> `2000`: Cancel |
 | `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display (most) in-game text in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Display (most) in-game text in Japanese. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
@@ -21,7 +33,7 @@
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
-| `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen in progress (includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen done (menus stay open, door transitions end and reset to `0`). |
+| `0x0DF348` |  | Int8 | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen loading (includes door transitions). Will freeze if the target overlay is not set. <br /> `2`: Subscreen done (menus open; door transitions end and reset to `0`). |
 | `800E873C` | | Binary8 | `01`: Non-default response option selected. <br /> `80`: Message is currently displayed (and most likely waiting for user input). |
 
 # Binary overlays
@@ -48,6 +60,17 @@ RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file
 
 
 # GameShark codes
+
+## Freeze save count
+
+Press/hold `[L1]` while in the save menu to switch off save count increase (until the menu is closed).
+
+```
+D00CE2FC 0004 ; If [L1]
+E00DF348 0002 ; And in a sub-screen
+301C0C10 0000 ; Disable save count increase (automatically resets when exiting screen)
+```
+
 
 <details>
 <summary>Switch text to Japanese</summary>
