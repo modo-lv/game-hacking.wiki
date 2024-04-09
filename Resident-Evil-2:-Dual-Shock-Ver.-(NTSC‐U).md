@@ -8,9 +8,9 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 |Address (Disc 1)|Address (Disc 2)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | 4th survivor playtime counter (millisecons) |
-| `80051B38` | | `2404001E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
-| `80051B3C` | | `0440000A` (`bltz v0,80051b68`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Last byte (jump distance) can be patched to `00` to continue with the "ribbon found" code regardless. |
-| `80051B7C` | | `DCFB22AC` (`sw v0,-0x424(at)`): Restores `800CFBDC` flags to what they were before typewriter rejection text was displayed. Replace with `0` (`nop`) to disable. |
+| `80051B38` | | `24 04 00 1E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
+| `80051B3C` | | `0A 00 40 04` (`bltz v0,04=>80051B68`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Last byte (jump distance, `0A`) can be patched to `00` to continue with the "ribbon found" code regardless. |
+| `80051B7C` | | `DC FB 22 AC` (`sw v0,-0x424(at)`): Restores `800CFBDC` flags to what they were before typewriter rejection text was displayed. Replace with `0` (`nop`) to disable. |
 
 ### When memory card binary is loaded
 | Address (Disc 1)|Address (Disc 2)|Description|
