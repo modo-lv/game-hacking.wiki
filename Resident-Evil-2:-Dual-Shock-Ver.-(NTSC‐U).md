@@ -28,6 +28,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800CFBDC` | | Bin32 | Misc. flags. <br /> `80000000` (game seems to always set the whole byte to `FF`, even though just the highest bit controls the freezing): Freeze player during message display. Can be set by itself, and will be unset when any message is displayed and fully cleared. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `0x0D449C` | | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `0x80051B04`: standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
+| `800D46C4` | | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
