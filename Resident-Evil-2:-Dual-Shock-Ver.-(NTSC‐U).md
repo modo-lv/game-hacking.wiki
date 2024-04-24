@@ -123,8 +123,7 @@ E30E873C 0080 ; If any message is displayed
 ```
 </details>
 
-## 
-Open chest anywhere
+## Open chest anywhere
 
 Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
 
