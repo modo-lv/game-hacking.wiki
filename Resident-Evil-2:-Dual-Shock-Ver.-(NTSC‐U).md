@@ -30,7 +30,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `0x0D449C` | | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `0x80051B04`: standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
 | `800D46C4` | | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
-| `0x0D5C00` | | Int8 | Determines whether inventory will open as normal (`0x00`) or with box access (`0x01`). |
+| `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
