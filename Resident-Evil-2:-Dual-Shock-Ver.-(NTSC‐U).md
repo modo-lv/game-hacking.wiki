@@ -83,12 +83,12 @@ Changes item descriptions and object interaction messages, and adds Japanese sub
 ```
 </details>
 
-<details>
-<summary>Save without ribbons</summary>
+## Save without ribbons
 
 * Without ribbons, hold `[L1]` when activating a typewriter to save for free.
 * If you have ribbons you want to keep, hold `[L1]` while the save screen is loading to save for free.
 
+*Leon's disc*:
 ```
 D00CE2FC 0004 ; If [L1]
 30051B3C 0000 ; Skip ribbon checking on typewriter
@@ -100,7 +100,19 @@ D01C0BC6 2442 ; +++
 D00CE2FC 0000 ; If [nothing] pressed
 30051B3C 000A ; Restore ribbon checking at typewriters
 ```
-</details>
+
+*Claire's disc*:
+```
+D00CE2B4 0004 ; If [L1]
+30051B14 0000 ; Skip ribbon checking on typewriter
+E0051B14 0000 ; If ribbon checking skipped
+E00DF348 0002 ; And in save screen
+D01C0BC8 FFFF ; And memory card instruction loaded
+D01C0BCA 2442 ; +++
+801C0BC8 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save screen).
+D00CE2B4 0000 ; If [nothing] pressed
+30051B14 000A ; Restore ribbon checking at typewriters
+```
 
 <details>
 <summary>Save anywhere</summary>
