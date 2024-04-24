@@ -5,7 +5,7 @@
 Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 `MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
-|Address (Disc 1)|Address (Disc 2)|Type|Description|
+|Address (Leond d.)|Address (Claire d.)|Type|Description|
 |-|-|-|-|
 | `0x00E3BC` | `0x00E3BC` | 4th survivor playtime counter (millisecons) |
 | `80051B38` | | `24 04 00 1E` (`li a0,0x1e`): Passes the item code `1E` (Ink Ribbon) to the function that checks inventory contents, to determine whether the activated typewriter should work or not. The last byte can be changed to `0` to keep the ribbons, but it won't work if the player's inventory is full (only empty slots match `0`). |
@@ -13,13 +13,13 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `80051B7C` | | `DC FB 22 AC` (`sw v0,-0x424(at)`): Restores `800CFBDC` flags to what they were before typewriter rejection text was displayed. Replace with `0` (`nop`) to disable. |
 
 ### When memory card binary is loaded
-| Address (Disc 1)|Address (Disc 2)|Description|
+| Address (Leon d.)|Address (Claire d.)|Description|
 |-|-|-|
 | `801C0C10` | | `01 00 42 24` (`addiu v0,v0,1`). Add 1 to total save count just before writing to the memory card. Patching `01` to `00` changes the increase to 0, preventing save count increase. |
 | `801C0BC4` | | `FF FF 42 24` (`addiu v0,v0,-1`). Removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 
 ## Data
-|Address (Disc 1)|Address (Disc 2)|Type|Description|
+|Address (Leon d.)|Address (Claire d.)|Type|Description|
 |-|-|-|-|
 | `0x0CE2FC` | | Int32 | Button inputs ("joker command"). |
 | `800CE30C` | | Bin32 | Action input. Similar to regular inputs ("joker command"), but registers actions mapped to buttons, not buttons themselves. <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0200`: Dash <br /> `0400`: Open inventory <br /> `0800`: Raise weapon <br /> `1000`: Confirm <br /> `2000`: Cancel |
