@@ -134,7 +134,7 @@ D00CE2FC 0024 ; If [L1]+[Circle]
 ```
 *Claire's disc*:
 ```
-800CE2B4 0024 ; If [L1]+[Circle]
+D00CE2B4 0024 ; If [L1]+[Circle]
 300D5BB8 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
 
