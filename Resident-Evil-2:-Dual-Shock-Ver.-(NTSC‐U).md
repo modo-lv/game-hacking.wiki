@@ -16,7 +16,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | Address (Leon d.)|Address (Claire d.)|Description|
 |-|-|-|
 | `801C0C10` | | `01 00 42 24` (`addiu v0,v0,1`). Add 1 to total save count just before writing to the memory card. Patching `01` to `00` changes the increase to 0, preventing save count increase. |
-| `801C0BC4` | | `FF FF 42 24` (`addiu v0,v0,-1`). Removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
+| `801C0BC4` | `801C0BC8` | `FF FF 42 24` (`addiu v0,v0,-1`). Removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 
 ## Data
 |Address (Leon d.)|Address (Claire d.)|Type|Description|
