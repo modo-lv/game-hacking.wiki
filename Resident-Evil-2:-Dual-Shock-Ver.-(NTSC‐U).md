@@ -21,7 +21,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 ## Data
 |Address (Leon d.)|Address (Claire d.)|Type|Description|
 |-|-|-|-|
-| `0x0CE2FC` | | Int32 | Button inputs ("joker command"). |
+| `800CE2FC` | `800CE2B4` | Short | Button inputs ("joker command"). |
 | `800CE30C` | | Bin32 | Action input. Similar to regular inputs ("joker command"), but registers actions mapped to buttons, not buttons themselves. <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0200`: Dash <br /> `0400`: Open inventory <br /> `0800`: Raise weapon <br /> `1000`: Confirm <br /> `2000`: Cancel |
 | `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display (most) in-game text in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Display (most) in-game text in Japanese. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
@@ -123,15 +123,21 @@ E30E873C 0080 ; If any message is displayed
 ```
 </details>
 
-<details><summary> Open chest anywhere (Disc 1) </summary>
+## 
+Open chest anywhere
 
 Press `[L1]+[Circle]` to open the item chest in any room. May cause temporary graphical glitches in player inventory that should resolve when the next room loads.
 
+*Leon's disc*:
 ```
 D00CE2FC 0024 ; If [L1]+[Circle]
 300D5C00 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
-</details>
+*Claire's disc*:
+```
+800CE2B4 0024 ; If [L1]+[Circle]
+300D5BB8 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
+```
 
 <details><summary> Change item in the chest</summary>
 
