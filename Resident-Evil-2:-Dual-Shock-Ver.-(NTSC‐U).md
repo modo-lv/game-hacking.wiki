@@ -76,7 +76,7 @@ E00DF348 0002 ; And in a sub-screen
 *Claire's disc*:
 ```
 D00CE2B4 0004 ; If [L1]
-E00DF348 0002 ; And in a sub-screen
+E00DF300 0002 ; And in a sub-screen
 301C0C14 0000 ; Disable save count increase (automatically resets when exiting screen)
 ```
 
@@ -112,7 +112,7 @@ D00CE2FC 0000 ; If [nothing] pressed
 D00CE2B4 0004 ; If [L1]
 30051B14 0000 ; Skip ribbon checking on typewriter
 E0051B14 0000 ; If ribbon checking skipped
-E00DF348 0002 ; And in save screen
+E00DF300 0002 ; And in save screen
 D01C0BC8 FFFF ; And memory card instruction loaded
 D01C0BCA 2442 ; +++
 801C0BC8 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save screen).
@@ -143,7 +143,7 @@ E30E873C 0080 ; If any message is displayed
 *Claire's disc*:
 ```
 D00CE2B4 0014 ; If [L1]+[Triangle]
-E00DF348 0000 ; And no subscreens open
+E00DF300 0000 ; And no subscreens open
 D00D4454 0000 ; And no typewriter/box interaction trigger active
 800D4454 1ADC ; Start typewriter interaction trigger
 D00D4454 1ADC ; If trigger started
