@@ -114,8 +114,7 @@ D00CE2B4 0000 ; If [nothing] pressed
 30051B14 000A ; Restore ribbon checking at typewriters
 ```
 
-<details>
-<summary>Save anywhere</summary>
+## Save anywhere
 
 Press `[L1]+[Triangle]` to save game in any room.
 
@@ -123,6 +122,7 @@ Press `[L1]+[Triangle]` to save game in any room.
 * The location will be the same as the last normal save. If there haven't been normal saves yet, the location will be "Scenario 1st" and new game intro movies will play on load.
 * Can cause glitches after loading if saved away from the room entrance or in rooms where cutscenes happen (such as the weapons shop at the start).
 
+*Leon's disc*:
 ```
 D00CE2FC 0014 ; If [L1]+[Triangle]
 E00DF348 0000 ; And no subscreens open
@@ -133,7 +133,11 @@ D00D449C 1B04 ; If trigger started
 E30E873C 0080 ; If any message is displayed
 300CFBDF 00FF ; Freeze player until text is finished
 ```
-</details>
+
+*Claire's disc*:
+```
+
+```
 
 ## Open chest anywhere
 
