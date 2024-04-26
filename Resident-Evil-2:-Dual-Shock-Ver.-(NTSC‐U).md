@@ -15,7 +15,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 ### When memory card binary is loaded
 | Address (Leon d.)|Address (Claire d.)|Description|
 |-|-|-|
-| `801C0C10` | | `01 00 42 24` (`addiu v0,v0,1`). Add 1 to total save count just before writing to the memory card. Patching `01` to `00` changes the increase to 0, preventing save count increase. |
+| `801C0C10` | `801C0C14` | `01 00 42 24` (`addiu v0,v0,1`). Add 1 to total save count just before writing to the memory card. Patching `01` to `00` changes the increase to 0, preventing save count increase. |
 | `801C0BC4` | `801C0BC8` | `FF FF 42 24` (`addiu v0,v0,-1`). Removes 1 Ink Ribbon from inventory on save. Patching the `FFFF` to `0000` changes the `-1` to `0`, preventing ribbon loss. |
 
 ## Data
@@ -28,7 +28,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800CFBDC` | `800CFB97` | Bin32 | Misc. flags. <br /> `80000000` (game seems to always set the whole higher byte to `FF`, even though only the highest bit controls the freezing): Freeze player during message display. Can be set by itself, and will be unset when any message is displayed and fully cleared. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
 | `800D449C` | `800D4454` | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `80051B04` (L) / `80051ADC` (C): standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
-| `800D46C4` | | Byte | Total save count. |
+| `800D46C4` | `800D467C` | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
@@ -66,22 +66,28 @@ RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file
 
 Press/hold `[L1]` while in the save menu to switch off save count increase (until the menu is closed).
 
+*Leon's disc*:
 ```
 D00CE2FC 0004 ; If [L1]
 E00DF348 0002 ; And in a sub-screen
 301C0C10 0000 ; Disable save count increase (automatically resets when exiting screen)
 ```
 
+*Claire's disc*:
+```
+D00CE2B4 0004 ; If [L1]
+E00DF348 0002 ; And in a sub-screen
+301C0C14 0000 ; Disable save count increase (automatically resets when exiting screen)
+```
 
-<details>
-<summary>Switch text to Japanese</summary>
+## Switch text to Japanese
 
 Changes item descriptions and object interaction messages, and adds Japanese subtitles to in-game dialog (movies, files, menus etc. remain in English).
 
+*Leon's disc*:
 ```
 310CFB75 00000008 ; Set the Japanese language flag.
 ```
-</details>
 
 ## Save without ribbons
 
