@@ -27,7 +27,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `800CFBDC` | | Bin32 | Misc. flags. <br /> `80000000` (game seems to always set the whole byte to `FF`, even though just the highest bit controls the freezing): Freeze player during message display. Can be set by itself, and will be unset when any message is displayed and fully cleared. |
 | `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
-| `0x0D449C` | | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `0x80051B04`: standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
+| `800D449C` | `800D4454` | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `80051B04` (L) / `80051ADC` (C): standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
 | `800D46C4` | | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
 | `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
