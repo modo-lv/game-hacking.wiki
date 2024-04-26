@@ -34,7 +34,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
 | `0x0D5BFC` | | Int8 | Currently selected inventory item slot (`0x00`-`0x0A`). |
-| `800DF348` | `800DF348` | Byte | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen loading (includes door transitions). Will freeze if the target is not set. <br /> `2`: Subscreen done (menus: open, door transitions: finished, reset to `0`). |
+| `800DF348` | `800DF300` | Byte | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen loading (includes door transitions). Will freeze if the target is not set. <br /> `2`: Subscreen done (menus: open, door transitions: finished, reset to `0`). |
 | `800E873C` | `800E86F4` | Binary8 | `01`: Non-default response option selected. <br /> `80`: Message is currently displayed (and most likely waiting for user input). |
 
 # Binary overlays
