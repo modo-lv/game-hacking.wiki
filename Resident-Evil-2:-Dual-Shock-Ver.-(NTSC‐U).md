@@ -136,7 +136,14 @@ E30E873C 0080 ; If any message is displayed
 
 *Claire's disc*:
 ```
-
+D00CE2B4 0014 ; If [L1]+[Triangle]
+E00DF348 0000 ; And no subscreens open
+D00D4454 0000 ; And no typewriter/box interaction trigger active
+800D4454 1ADC ; Start typewriter interaction trigger
+D00D4454 1ADC ; If trigger started
+800D4456 8005 ; Finish it
+E30E86F4 0080 ; If any message is displayed
+300CFB97 00FF ; Freeze player until text is finished
 ```
 
 ## Open chest anywhere
