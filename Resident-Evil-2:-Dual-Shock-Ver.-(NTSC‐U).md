@@ -33,6 +33,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800D481C` | `800D47D4` | Short | Some kind of location category? Not always 100% consistent. <br /> `00`: Streets <br /> `01`: RPD Precinct |
 | `800D481E` | `800D47D6` | Short | Location. <br /> `03`: RPD Courtyard <br /> `1B`: Courtyard Boulevard |
 | `800D486A` | | Binary8 | `01`: Costume locker unlocked. |
+| `800D4A2D` | `800D49E5` | Binary8 | Flags: <br />`40`: Zombie Brad shows up <br /> |
 | `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
 | `0x0D5BF2` | | Int8 | Cursor location when in item chest: <br />`0x00`: Player inventory <br /> `0x01`: Chest inventory. |
@@ -175,10 +176,13 @@ Always get Zombie Brad when reaching the RPD in scenario A, even if you picked u
 
 **DuckStation**
 
-*Leon's disc*:
 ```
-D00D481E 0003 ; If at RPD Courtyard
-310D4A2D 0040 ; Set the Brad flag
+D000B870 8408 ; If Leon's disc
+D00D481E 0003 ; And at RPD Courtyard
+310D4A2D 0040 ; Set Leon's Brad flag
+D000B870 83C0 ; If Claire's disc
+D00D481E 0003 ; And at RPD Courtyard
+310D49E5 0040 ; Set Claire's Brad flag
 ```
 
 <details><summary> Change item in the chest</summary>
