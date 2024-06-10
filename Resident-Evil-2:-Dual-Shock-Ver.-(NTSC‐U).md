@@ -169,6 +169,17 @@ D00CE2B4 0024 ; If [L1]+[Circle]
 300D5BB8 0001 ; Set the inventory mode to "chest" ([Circle] will trigger it to open).
 ```
 
+## Zombie Brad always shows up
+Always get Zombie Brad when reaching the RPD in scenario A, even if you picked up items along the way.
+
+**DuckStation**
+
+*Leon's disc*:
+```
+D00D481E 0003 ; If at RPD Courtyard
+310D4A2D 0040 ; Set the Brad flag
+```
+
 <details><summary> Change item in the chest</summary>
 
 Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Square]` to empty the slot.
