@@ -29,8 +29,8 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800D449C` | `800D4454` | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `80051B04` (L) / `80051ADC` (C): standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
 | `800D46C4` | `800D467C` | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
-| `800D481C` | | Short | Some kind of location category? Not always 100% consistent. <br /> `00`: Streets <br /> `01`: RPD Precinct |
-| `800D481E` | | Short | Location. <br /> `03`: RPD Courtyard <br /> `1B`: Courtyard Boulevard |
+| `800D481C` | `800D47D4` | Short | Some kind of location category? Not always 100% consistent. <br /> `00`: Streets <br /> `01`: RPD Precinct |
+| `800D481E` | `800D47D6` | Short | Location. <br /> `03`: RPD Courtyard <br /> `1B`: Courtyard Boulevard |
 | `800D486A` | | Binary8 | `01`: Costume locker unlocked. |
 | `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
