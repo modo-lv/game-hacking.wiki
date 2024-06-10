@@ -172,7 +172,9 @@ D00CE2B4 0024 ; If [L1]+[Circle]
 ```
 
 ## Zombie Brad always shows up
-Always get Zombie Brad when reaching the RPD in scenario A, even if you picked up items along the way.
+Zombie Brad spawns when entering the RPD courtyard, even if you picked up items at the start of scenario A.
+* Game mode requirements still apply (must be Original Game, Normal).
+* Does not respawn when killed (must take the special key before leaving the area).
 
 **DuckStation**
 
