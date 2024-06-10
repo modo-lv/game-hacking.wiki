@@ -3,7 +3,6 @@
 ## Code
 
 Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
-`MIPS` addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
 |Address (Leond d.)|Address (Claire d.)|Type|Description|
 |-|-|-|-|
