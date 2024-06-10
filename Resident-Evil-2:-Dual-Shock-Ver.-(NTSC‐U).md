@@ -23,12 +23,14 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800CE2FC` | `800CE2B4` | Short | Button inputs ("joker command"). |
 | `800CE30C` | | Bin32 | Action input. Similar to regular inputs ("joker command"), but registers actions mapped to buttons, not buttons themselves. <br /> `0001`: Move forward <br /> `0002`: Turn right <br /> `0004`: Move backward <br /> `0008`: Turn left <br /> `0010`: Aim up <br /> `0020`: Aim down <br /> `00C0`: Interact/shoot <br /> `0200`: Dash <br /> `0400`: Open inventory <br /> `0800`: Raise weapon <br /> `1000`: Confirm <br /> `2000`: Cancel |
 | `0x0CFB74` | | Bin32 | Misc. flags <br /> `00000040`: Display (most) in-game text in English. <br /> `00000100`: Return to main menu. <br /> `00008000`: Display (most) in-game text in Japanese. <br /> `00020000`: Playing Original game. <br /> `00040000`: Sets the save menu as the next menu to load with *Loading trigger*. Bypasses Ink Ribbon check (but still spends one on save if present).<br />`00080000`: Playing Arrange game. |
-| `0x0CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
+| `800CFBD9` |  | Binary8 | `Bit 7`: Inventory open state & trigger. |
 | `800CFBDC` | `800CFB97` | Bin32 | Misc. flags. <br /> `80000000` (game seems to always set the whole higher byte to `FF`, even though only the highest bit controls the freezing): Freeze player during message display. Can be set by itself, and will be unset when any message is displayed and fully cleared. |
-| `0x0D4A64` | | Int8 | Item code in the Lighter slot. |
+| `800D4A64` | | Int8 | Item code in the Lighter slot. |
 | `800D449C` | `800D4454` | Int | Address of a method, seems to only be used in context with activating typewriters. <br /> `80051B04` (L) / `80051ADC` (C): standard typewriter activation, shows a message depending on whether player has ribbons and continues on to save menu if he does and confirms the prompt. |
 | `800D46C4` | `800D467C` | Byte | Total save count. |
 | `800D46AC` | | Int8 | Total number of inventory slots available: `08` or `0A`, or `00` when not in game. |
+| `800D481C` | | Short | Game "stage" (general location). <br /> `00`: Streets <br /> `01`: RPD Precinct |
+| `800D481E` | | Short | Location. <br /> `03`: RPD Courtyard <br />`1B`: Courtyard Boulevard |
 | `800D486A` | | Binary8 | `01`: Costume locker unlocked. |
 | `800D5C00` | `800D5BB8` | Byte | Determines what kind of screen will show when inventory is opened next time: <br /> `0`: Normal inventory <br /> `1`: Chest <br /> `2`: Item pickup prompt <br /> `3`: Map |
 | `0x0D5C14` | | Int8 | Currently selected item chest slot (`0`-`0x3F`). Resets to `0` when chest is opened. |
