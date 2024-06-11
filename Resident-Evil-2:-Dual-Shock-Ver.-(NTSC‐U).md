@@ -183,7 +183,7 @@ D000B870 8408 ; If Leon's disc
 D00D481E 0003 ; And at RPD Courtyard
 310D4A2D 0040 ; Set Leon's Brad flag
 D000B870 83C0 ; If Claire's disc
-D00D481E 0003 ; And at RPD Courtyard
+D00D47D6 0003 ; And at RPD Courtyard
 310D49E5 0040 ; Set Claire's Brad flag
 ```
 
