@@ -66,6 +66,16 @@ RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file
 
 # GameShark codes
 
+## Save count: 0
+Keeps total save count at 0 at all times.
+
+```
+D000B870 8408 ; If Leon's disc
+800D46C4 0000 ; Set saves to 0
+D000B870 83C0 ; If Claire's disc
+800D467C 0000 ; Set saves to 0
+```
+
 ## Freeze save count
 
 Press/hold `[L1]` while in the save menu to switch off save count increase (until the menu is closed).
