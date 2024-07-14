@@ -44,23 +44,23 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 # Binary overlays
 
 RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file has a set address location where it needs to be placed in order to function correctly as part of the main code.
-| File | Load address |
-|-|-|
-| `CONFIG.BIN` | `801BFA18` |
-| `DIEDEMO.BIN` | `80190000` |
-| `ENDING.BIN` | `8011A000` |
-| `MEM_CARD.BIN` | `801BFA18` |
-| `OPENING.BIN` | `801BFA18` |
-| `RESULT.BIN` | `80158000` |
-| `SELECT.BIN` |  `801BFA18` |
-| `STAGE1.BIN` | (unknown) |
-| `STAGE2.BIN` | (unknown) |
-| `STAGE3.BIN` | (unknown) |
-| `STAGE4.BIN` | (unknown) |
-| `STAGE5.BIN` | (unknown) |
-| `STAGE6.BIN` | (unknown) |
-| `STAGE7.BIN` | `8011A000` |
-| `TITLE.BIN` | `80190000` |
+| File | Load address | First byte |
+|-|-|-|
+| `CONFIG.BIN` | `801BFA18` | `4F` |
+| `DIEDEMO.BIN` | `80190000` | `4D` |
+| `ENDING.BIN` | `8011A000` | `49` |
+| `MEM_CARD.BIN` | `801BFA18` | `4E` |
+| `OPENING.BIN` | `801BFA18` | `50` |
+| `RESULT.BIN` | `80158000` | `52` |
+| `SELECT.BIN` |  `801BFA18` | `51` |
+| `STAGE1.BIN` | (unknown) | `43` |
+| `STAGE2.BIN` | (unknown) | `44` |
+| `STAGE3.BIN` | (unknown) | `45` |
+| `STAGE4.BIN` | (unknown) | `46` |
+| `STAGE5.BIN` | (unknown) | `47` |
+| `STAGE6.BIN` | (unknown) | `4A` |
+| `STAGE7.BIN` | `8011A000` | `48` |
+| `TITLE.BIN` | `80190000` | `4C` |
 
 
 
