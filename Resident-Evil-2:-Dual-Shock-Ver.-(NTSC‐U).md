@@ -59,7 +59,7 @@ RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file
 | `STAGE4.BIN` | (unknown) |
 | `STAGE5.BIN` | (unknown) |
 | `STAGE6.BIN` | (unknown) |
-| `STAGE7.BIN` | (unknown) |
+| `STAGE7.BIN` | `8011A000` |
 | `TITLE.BIN` | `80190000` |
 
 
