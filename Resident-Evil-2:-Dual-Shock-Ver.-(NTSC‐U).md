@@ -203,9 +203,9 @@ D00D47D6 0003 ; And at RPD Courtyard
 310D49E5 0040 ; Set Claire's Brad flag
 ```
 
-## Unlock Tofu on any scenario B completion
+## Always unlock Tofu (Scenario B ending)
 
-When finishing a Scenario B run, "Tofu Survivor" mode will always get unlocked, regardless of previous playthroughs or ranks.
+After finishing any Scenario B, "Tofu Survivor" mode will get unlocked regardless of previous playthroughs or ranks.
 
 **DuckStation**
 
