@@ -203,6 +203,18 @@ D00D47D6 0003 ; And at RPD Courtyard
 310D49E5 0040 ; Set Claire's Brad flag
 ```
 
+## Unlock Tofu on any scenario B completion
+
+When finishing a Scenario B run, "Tofu Survivor" mode will always get unlocked, regardless of previous playthroughs or ranks.
+
+**DuckStation**
+
+```
+D000B870 8408 ; If Leon's disc
+3011A000 0049 ; And ENDING overlay loaded
+311252B1 0002 ; Set "Tofu Survivor Earned" flag
+```
+
 <details><summary> Change item in the chest</summary>
 
 Open an item chest, make sure the default item slot is selected. Press `[Select]` to decrease item ID in the slot, and `[Start]` to increase. Press `[Square]` to empty the slot.
