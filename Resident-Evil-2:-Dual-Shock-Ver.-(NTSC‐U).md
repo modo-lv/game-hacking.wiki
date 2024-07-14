@@ -41,6 +41,11 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `800DF348` | `800DF300` | Byte | Subscreen trigger/indicator. <br />`0`: No subscreen (normal gameplay)<br />`1`: Subscreen loading (includes door transitions). Will freeze if the target is not set. <br /> `2`: Subscreen done (menus: open, door transitions: finished, reset to `0`). |
 | `800E873C` | `800E86F4` | Binary8 | `01`: Non-default response option selected. <br /> `80`: Message is currently displayed (and most likely waiting for user input). |
 
+### When ENDING overlay loaded
+|Address (Leon d.)|Address (Claire d.)|Type|Description|
+|-|-|-|-|
+|`801252B0`| | `Bin32` | Post-credits flags. <br /> `0x00000100`: "4th Survivor" mode unlocked. <br /> `0x00000200`: "Tofu Survivor" mode unlocked. |
+
 # Binary overlays
 
 RE2 loads parts of its code on the fly from the files in `COMMON/BIN`. Each file has a set address location where it needs to be placed in order to function correctly as part of the main code. Also, the first byte of each overlay is unique, which can be used to simply check whether a specific overlay is currently loaded.
