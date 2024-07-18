@@ -288,3 +288,10 @@ E00D5C14 0000 // And chest selection index 0 (slot 3)
 300D4A71 0000 // Set item amount in chest slot 3 to 0
 ```
 </details>
+
+
+# Useful links
+
+* [DuckStation cheat file](https://github.com/stenzek/duckstation/blob/master/data/resources/chtdb.txt), which contains a description of all supported code types.
+* [Wikipedia on MIPS assembly opcodes](https://en.wikibooks.org/wiki/MIPS_Assembly/Instruction_Formats#Opcodes)
+* GameHacking.org (Dual Shock): [Leon](https://gamehacking.org/game/89744) and [Claire](https://gamehacking.org/game/89745)
