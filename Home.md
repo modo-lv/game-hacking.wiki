@@ -1,1 +1,1 @@
-Welcome to the game-hacking wiki!
+use the menu on the right to navigate
