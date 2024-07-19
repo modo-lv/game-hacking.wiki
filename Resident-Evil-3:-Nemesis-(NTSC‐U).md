@@ -11,7 +11,8 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 ### With MEM_CARD overlay loaded
 | Address | Description |
 |-|-|
-| `801C3560` | `01 00 05 24` (`li a1,1`) <br /> Sets the amount of Ink Ribbons to be spent on the save. The `01` can be patched to `00` to prevent ribbon loss. |
+| `801C3560` | `01 00 05 24` (`li a1,1`) <br /> First byte determines the amount of Ink Ribbons to be spent on each save. |
+| `801C35A4` | `01 00 62 26` (`addiu v0,s3,1`) <br /> First byte determines by how much save count increases with each save. |
 
 ## Data
 | Address | Type | Description |
@@ -43,9 +44,12 @@ RE3 loads parts of its code from the files in `CD_DATA/BIN`. Each file has a set
 
 ```
 D00CC830 0014 ; If [L1+Triangle] held
+E00CCBA0 0000 ; And player isn't interacting with anything already
 D00D1D18 0000 ; And there isn't already a jump set
-800D1D18 1388 ; Set first part of jump address
-D00D1D18 1388 ; If first part set
+800D1D18 13CC ; Set first part of jump address
+D00D1D18 13CC ; If first part set
+300CCBA0 00FF ; Freeze player
+D00D1D18 13CC ; If first part set
 800D1D1A 8005 ; Set second part of jump address
 ```
 
@@ -62,4 +66,14 @@ D00CC830 0000 ; If [nothing]
 D00CC830 0004 ; If [L1]
 E01C2000 0039 ; And MEM_CARD overlay loaded
 301C3560 0000 ; Set the Ink Ribbon change to 0 (will be reset the next time a save menu is open).
+```
+
+## Freeze save count
+
+* Hold `[L1]` while the save menu is loading to switch off save count increase (will be reset the next time a save menu is open).
+
+```
+D00CC830 0004 ; If [L1]
+E01C2000 0039 ; And MEM_CARD overlay loaded
+301C35A4 0000 ; Disable save count increase (automatically resets when exiting screen)
 ```
