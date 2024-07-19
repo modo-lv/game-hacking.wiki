@@ -6,7 +6,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 
 | Address |Description|
 |-|-|
-| `80051B3C` | `08 00 40 04` (`bltz v0,=>80051434`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Jump distance `08` can be patched to `01` to always continue with the "ribbon found" code. |
+| `80051B3C` | `08 00 40 04` (`bltz v0, => 80051434`): Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Jump distance `08` can be patched to `01` to always continue with the "ribbon found" code. |
 
 # Binary overlays
 
