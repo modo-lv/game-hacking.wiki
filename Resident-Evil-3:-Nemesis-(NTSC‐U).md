@@ -29,10 +29,11 @@ RE3 loads parts of its code from the files in `CD_DATA/BIN`. Each file has a set
 ## Save anywhere
 
 * Press `[L1]+[Triangle]` to trigger a typewriter prompt in any room.
+* Requires Ink Ribbons (unless a save-without-ribbons code is used as well).
 
 ```
 D00CC830 0014 ; If [L1+Triangle]
-800D1D18 13CC ; 
-D00CC830 0014
-800D1D1A 8005
+800D1D18 13CC ; (1/2) Set jump address
+D00CC830 0014 ; If [L1+Triangle]
+800D1D1A 8005 ; (2/2) Set jump address
 ```
