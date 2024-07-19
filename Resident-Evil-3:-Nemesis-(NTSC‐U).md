@@ -82,7 +82,7 @@ E0051410 0000 ; And ribbon checking disabled
 
 ## Freeze save count
 
-* Hold `[L1]` while the save menu is loading to switch off save count increase (will be reset the next time a save menu is open).
+* Press `[L1]` in the save screen to save without increasing the save count.
 
 ```
 D00CC830 0004 ; If [L1]
