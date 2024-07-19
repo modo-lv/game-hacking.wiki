@@ -45,7 +45,7 @@ D00CC830 0014 ; If [L1+Triangle]
 
 ## Save without ribbons
 
-* Hold `[L1]` when activating a typewriter to save for free.
+* Hold `[L1]` while activating a typewriter to save for free.
 
 ```
 D00CC830 0004 ; If [L1]
