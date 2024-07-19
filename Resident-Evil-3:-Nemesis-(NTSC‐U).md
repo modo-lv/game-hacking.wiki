@@ -16,7 +16,9 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 ## Data
 | Address | Type | Description |
 |-|-|-|
+| `800CCBA0` | `Binary32` | Flags. <br /> `FF000000`: Freeze game while displaying interaction text. |
 | `800D1D18` | `Pointer` | Points to memory address to jump to. Modified by game when interacting with typewriters, item boxes or blue herb boxes, but can be set to any address. <br /> `00000000`: Do nothing (no interaction) <br /> `800513CC`: Typewriter activation <br /> `800514F0`: Item box activation <br /> `80051D60`: Blue herb box activation |
+
 
 # Binary overlays
 
