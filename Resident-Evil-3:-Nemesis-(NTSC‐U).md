@@ -48,7 +48,7 @@ E00CCBA0 0000 ; And player isn't interacting with anything already
 D00D1D18 0000 ; And there isn't already a jump set
 800D1D18 13CC ; Set first part of jump address
 D00D1D18 13CC ; If first part set
-300CCBA0 00FF ; Freeze player
+300CCBA0 00FF ; Freeze all actions while messages are displayed
 D00D1D18 13CC ; If first part set
 800D1D1A 8005 ; Set second part of jump address
 ```
