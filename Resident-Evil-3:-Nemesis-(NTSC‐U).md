@@ -20,7 +20,7 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 | `D00CC830` | `Int` | Button inputs ("joker command"). |
 | `800CC858` | `Binary32` | Flags. <br /> `00080000`: Save menu currently open. |
 | `800CCBA0` | `Binary32` | Flags. <br /> `FF000000`: Freeze rest of the game while displaying interaction text. |
-| `800D1D18` | `Pointer` | Points to memory address to jump to. Modified by game when interacting with typewriters, item boxes or blue herb boxes, but can be set to any address. <br /> `00000000`: Do nothing (no interaction) <br /> `80051388`: Typewriter interaction <br /> `800513CC`: Typewriter activation <br /> `800514C4`: Item box interaction <br /> `800514F0`: Item box activation <br /> `80051D60`: Blue herb box activation |
+| `800D1D18` | `Pointer` | Points to memory address to go to. Modified by game when interacting with typewriters, item boxes or blue herb boxes, but can be set to any address. In game, it's usually one of these: <br /> `00000000`: Do nothing (no interaction) <br /> `800513CC`: Typewriter activation <br /> `800514F0`: Item box activation <br /> `80051D60`: Blue herb box activation |
 | `800DBB58` | `Binary8` | Flags. <br /> `00`: Nothing. <br /> `80`: Text displayed / waiting for input. |
 | `800E01C4` | `Byte` | Determines what subscreen will open next (such as when inventory or map button is pressed). <br /> `00`: Player inventory <br /> `02`: Item Box <br /> `04`: Map |
 
