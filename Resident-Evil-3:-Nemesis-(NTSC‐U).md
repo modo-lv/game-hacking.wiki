@@ -61,5 +61,5 @@ D00CC830 0000 ; If [nothing]
 30051410 0008 ; Restore ribbon checking at typewriters
 D00CC830 0004 ; If [L1]
 E01C2000 0039 ; And MEM_CARD overlay loaded
-301C3560 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save screen).
+301C3560 0000 ; Set the Ink Ribbon change to 0 (will be reset the next time a save menu is open).
 ```
