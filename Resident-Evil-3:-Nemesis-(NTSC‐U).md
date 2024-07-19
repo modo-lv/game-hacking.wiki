@@ -16,8 +16,11 @@ Code addresses contain assembly instructions, which may glitch if modified in em
 ## Data
 | Address | Type | Description |
 |-|-|-|
+| `800CC858` | `Binary32` | Flags. <br /> `00080000`: Save menu currently open. |
 | `800CCBA0` | `Binary32` | Flags. <br /> `FF000000`: Freeze game while displaying interaction text. |
-| `800D1D18` | `Pointer` | Points to memory address to jump to. Modified by game when interacting with typewriters, item boxes or blue herb boxes, but can be set to any address. <br /> `00000000`: Do nothing (no interaction) <br /> `800513CC`: Typewriter activation <br /> `800514F0`: Item box activation <br /> `80051D60`: Blue herb box activation |
+| `800D1D18` | `Pointer` | Points to memory address to jump to. Modified by game when interacting with typewriters, item boxes or blue herb boxes, but can be set to any address. <br /> `00000000`: Do nothing (no interaction) <br /> `80051388`: Typewriter interaction <br /> `800513CC`: Typewriter activation <br /> `800514C4`: Item box interaction <br /> `800514F0`: Item box activation <br /> `80051D60`: Blue herb box activation |
+| `800DBB58` | `Binary8` | Flags. <br /> `00`: Nothing. <br /> `80`: Text displayed / waiting for input. |
+
 
 
 # Binary overlays
@@ -39,22 +42,24 @@ RE3 loads parts of its code from the files in `CD_DATA/BIN`. Each file has a set
 * Requires Ink Ribbons (unless a save-without-ribbons code is used as well).
 
 ```
-D00CC830 0014 ; If [L1+Triangle]
-800D1D18 13CC ; (1/2) Set jump address
-D00CC830 0014 ; If [L1+Triangle]
-800D1D1A 8005 ; (2/2) Set jump address
+D00CC830 0014 ; If [L1+Triangle] held
+D00D1D18 0000 ; And there isn't already a jump set
+800D1D18 1388 ; Set first part of jump address
+D00D1D18 1388 ; If first part set
+800D1D1A 8005 ; Set second part of jump address
 ```
 
 ## Save without ribbons
 
-* Hold `[L1]` while activating a typewriter to save for free.
+* Without ribbons, hold `[L1]` when activating a typewriter to save for free.
+* If you have ribbons you want to keep, hold `[L1]` while the save screen is loading to save for free.
 
 ```
 D00CC830 0004 ; If [L1]
 30051410 0000 ; Skip ribbon checking on typewriter
-E0051410 0000 ; If ribbon checking skipped
+D00CC830 0000 ; If [nothing]
+30051410 0008 ; Restore ribbon checking at typewriters
+D00CC830 0004 ; If [L1]
 E01C2000 0039 ; And MEM_CARD overlay loaded
 301C3560 0000 ; Set the Ink Ribbon change to 0 (will be reverted when exiting save screen).
-D00CC830 0000 ; If [nothing] pressed
-30051410 0008 ; Restore ribbon checking at typewriters
 ```
