@@ -5,13 +5,13 @@
 Code addresses contain assembly instructions, which may glitch if modified in emulators with `Recompiler` CPU setting (`Interpreter` recommended).
 
 | Address | Value | Description|
-|-|-|
+|-|-|-|
 | `80051410` | `08 00 40 04` (`bltz v0, => 80051434`) | Jumps to the typewriter rejection code if player doesn't have any Ink Ribbons. Jump distance `08` can be patched to `01` to always continue with the "ribbon found" code. |
 
 ### With MEM_CARD overlay loaded
 | Address | Value | Description|
-|-|-|
-| `801C3560` | `01 00 05 24` (`li a1,1`) | Reduces Ink Ribbon amount by 1 on save. The `01` can be patched to `00` to prevent ribbon loss. |
+|-|-|-|
+| `801C3560` | `01 00 05 24` (`li a1,1`) | Sets the amount of Ink Ribbons to be spent on the save. The `01` can be patched to `00` to prevent ribbon loss. |
 
 ## Data
 | Address | Type | Description |
