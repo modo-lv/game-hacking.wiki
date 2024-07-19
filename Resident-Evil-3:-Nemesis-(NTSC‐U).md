@@ -8,5 +8,5 @@ RE3 loads parts of its code from the files in `CD_DATA/BIN`. Each file has a set
 |-|-|-|
 | `DIEDEMO.BIN` | `` | `37` |
 | `ENDING.BIN` | `` | `38` |
-| `MEMCARD.BIN` | `` | `39` |
+| `MEMCARD.BIN` | `801C2000` | `39` |
 
